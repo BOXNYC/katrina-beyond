@@ -15,30 +15,6 @@ export function unlockAudio() {
 
 export function setMuted(value: boolean) {
   muted = value;
-  if (music) music.muted = value;
-}
-
-const MUSIC_VOLUME = 0.1;
-let music: HTMLAudioElement | null = null;
-
-/** Loops the gameplay score at half volume. Call from a user gesture's aftermath (browsers block autoplay before one). */
-export function startMusic() {
-  if (typeof Audio === "undefined") return;
-  if (!music) {
-    music = new Audio("/electric-grid/looping-audio.mp3");
-    music.loop = true;
-    music.volume = MUSIC_VOLUME;
-    music.muted = muted;
-  }
-  if (!music.paused) return;
-  music.currentTime = 0; // always start from the beginning, even when resuming from a pause
-  void music.play().catch(() => {});
-}
-
-export function stopMusic() {
-  if (!music) return;
-  music.pause();
-  music.currentTime = 0;
 }
 
 export function tone(freq: number, ms = 250, type: OscillatorType = "sine") {
@@ -152,7 +128,7 @@ export function finalJingle() {
 }
 
 /** Typing volume; the whole key strike below is scaled by this. */
-const TYPE_VOL = 0.12;
+const TYPE_VOL = 0.07;
 
 /** A decaying noise burst (`ms` long) through a filter, `at` seconds from now. */
 function noiseBurst(at: number, ms: number, filter: BiquadFilterType, freq: number, q: number, vol: number) {
@@ -160,7 +136,8 @@ function noiseBurst(at: number, ms: number, filter: BiquadFilterType, freq: numb
   const len = Math.floor((ctx.sampleRate * ms) / 1000);
   const buf = ctx.createBuffer(1, len, ctx.sampleRate);
   const data = buf.getChannelData(0);
-  for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2);
+  const attack = ctx.sampleRate * 0.003; // eases in, so the burst has no sharp edge
+  for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.min(1, i / attack) * Math.pow(1 - i / len, 3);
   const src = ctx.createBufferSource();
   src.buffer = buf;
   const f = ctx.createBiquadFilter();
@@ -173,37 +150,23 @@ function noiseBurst(at: number, ms: number, filter: BiquadFilterType, freq: numb
   src.start(ctx.currentTime + at);
 }
 
-/**
- * Typewriter keystroke in two beats: a tiny key-press tick, then the type bar striking the platen — a mid "clack"
- * with a short metallic ring and a dull body thud. Pitch varies slightly per key.
- */
+/** Soft typewriter keystroke: a muffled clack over a quiet low thud. Pitch varies slightly per key. */
 export function typeTick() {
   if (!ctx || muted || ctx.state !== "running") return;
   const t = ctx.currentTime;
   const v = 0.9 + Math.random() * 0.2;
-  noiseBurst(0, 10, "highpass", 3500, 0.7, 0.5); // key press
-  noiseBurst(0.022, 45, "bandpass", 1300 * v, 1.6, 1.4); // strike
-  const ring = ctx.createOscillator();
-  const ringGain = ctx.createGain();
-  ring.type = "sine";
-  ring.frequency.value = 3100 * v;
-  ringGain.gain.setValueAtTime(0.0001, t + 0.022);
-  ringGain.gain.exponentialRampToValueAtTime(0.25 * TYPE_VOL, t + 0.025);
-  ringGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
-  ring.connect(ringGain).connect(ctx.destination);
-  ring.start(t + 0.022);
-  ring.stop(t + 0.1);
+  noiseBurst(0, 40, "lowpass", 2400 * v, 0.5, 0.9); // clack
   const thud = ctx.createOscillator();
   const thudGain = ctx.createGain();
   thud.type = "sine";
-  thud.frequency.setValueAtTime(150 * v, t + 0.022);
-  thud.frequency.exponentialRampToValueAtTime(60, t + 0.07);
-  thudGain.gain.setValueAtTime(0.0001, t + 0.022);
-  thudGain.gain.exponentialRampToValueAtTime(0.9 * TYPE_VOL, t + 0.026);
-  thudGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.08);
+  thud.frequency.setValueAtTime(190 * v, t);
+  thud.frequency.exponentialRampToValueAtTime(90, t + 0.05);
+  thudGain.gain.setValueAtTime(0.0001, t);
+  thudGain.gain.exponentialRampToValueAtTime(0.4 * TYPE_VOL, t + 0.006);
+  thudGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
   thud.connect(thudGain).connect(ctx.destination);
-  thud.start(t + 0.022);
-  thud.stop(t + 0.09);
+  thud.start(t);
+  thud.stop(t + 0.07);
 }
 
 /** Short whoosh-tick for one zone switching off; pitch falls as `index` approaches `total`, so the run sweeps down. */

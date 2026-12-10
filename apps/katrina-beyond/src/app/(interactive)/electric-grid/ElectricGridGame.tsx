@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { FACILITIES, FACILITY_BY_ID, type Facility } from "@/lib/electricGridFacilities";
-import { buzz, finalJingle, levelJingle, playStorm, popTick, preloadStorm, simonChime, startMusic, stopMusic, stopStorm, tone, unlockAudio, zoneTick } from "@/lib/electricGridSound";
+import { buzz, finalJingle, levelJingle, playStorm, popTick, preloadStorm, simonChime, stopStorm, tone, unlockAudio, zoneTick } from "@/lib/electricGridSound";
 import {
   COPY,
   LEVEL_INFO,
@@ -56,7 +56,7 @@ const OUTRO_SETTLE_MS = 3500;
 const INTRO_ESTABLISH_MS = 3500;
 const INTRO_STORM_MS = 5000;
 const INTRO_POP_MS = 300; // gap between zones popping off
-const INTRO_MESSAGE_MS = 5000;
+const INTRO_MESSAGE_MS = 3000; // reading time once the message has typed out
 /** How long the transmission-line payoff (level 2) plays, so its chains (TRANSMISSION_STAGGER_MS apart) can be seen. */
 const TRANSMISSION_DONE_MS = 4500;
 
@@ -82,7 +82,7 @@ const READ_PAUSE_MS = 700;
 
 /** Spotlight targets: a circle centered on the level message / instruction panel (cx, cy in % of the map), diameter in % of the map width. Much larger than the target so the text never clips. */
 const SPOTLIGHTS = {
-  message: { cx: 13.2, cy: 18.2, d: 56 },
+  message: { cx: 14.6, cy: 19.4, d: 56 },
   instruction: { cx: 87.9, cy: 78, d: 50 },
 } as const;
 type Spot = keyof typeof SPOTLIGHTS;
@@ -115,7 +115,6 @@ export default function ElectricGridGame({
   const [phase, setPhase] = useState<Phase>("begin");
   const [storm, setStorm] = useState<Storm>(STORMS[0]);
   const [card, setCard] = useState(false);
-  const [aftermath, setAftermath] = useState(false); // the centered "up to you" message after the storm
   const [fading, setFading] = useState(false); // black overlay: fading out after the game, and back in on the begin page
   const beginIdleMs = useRef(BEGIN_IDLE_MS);
   // Spotlight: the box keeps its last target while it fades out (`on` false). `jump` places it at its new target unseen (it was off), instead of gliding there.
@@ -128,13 +127,6 @@ export default function ElectricGridGame({
       token.current++;
     };
   }, []);
-
-  // The score loops only during gameplay, not on the begin/choose/intro/outro screens.
-  useEffect(() => {
-    if (phase === "briefing" || phase === "watch" || phase === "play" || phase === "levelDone") startMusic();
-    else stopMusic();
-  }, [phase]);
-  useEffect(() => stopMusic, []);
 
   const go = (next: Phase) => {
     live.current.phase = next;
@@ -160,7 +152,6 @@ export default function ElectricGridGame({
     map.current?.message.reset();
     setSpot(null);
     setCard(false);
-    setAftermath(false);
     setFading(false);
     beginIdleMs.current = BEGIN_IDLE_MS;
     go("begin");
@@ -380,10 +371,10 @@ export default function ElectricGridGame({
       }, 600 + (outageMs * i) / Math.max(1, out.length));
     });
     if (!(await wait(600 + outageMs + 400, token))) return;
-    // 3. The message shows, centered. 4. Then the labels and zones clear.
-    setAftermath(true);
+    // 3. The message types out under the level box. 4. Then it, the labels and the zones clear.
+    await map.current?.message.setMessage(COPY.stormAftermath);
     if (!(await wait(INTRO_MESSAGE_MS, token))) return;
-    setAftermath(false);
+    map.current?.message.hideMessage();
     map.current?.hideZoneLabels(true);
     map.current?.popOffZones(zones, INTRO_POP_MS, zoneTick);
     // 5. Level 1 begins right away, with no wait; the zones keep popping off behind its first highlight.
@@ -566,12 +557,6 @@ export default function ElectricGridGame({
           style={{ width: "100%", height: "auto", touchAction: "none" }}
         />
 
-        {phase === "watch" && (
-          <p className="pointer-events-none absolute left-1/2 top-4 -translate-x-1/2 rounded-full bg-slate-950/80 px-6 py-3 text-2xl text-amber-200">
-            {COPY.watching}
-          </p>
-        )}
-
         <div
           aria-hidden="true"
           className={`pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full transition-[opacity,left,top,width] ease-in-out motion-reduce:transition-none ${
@@ -583,15 +568,14 @@ export default function ElectricGridGame({
             width: `${SPOTLIGHTS[spotState.target].d}%`,
             aspectRatio: "1",
             opacity: spotState.on ? 1 : 0,
-            boxShadow: "0 0 0 100vmax rgba(2,6,23,0.65)",
+            boxShadow: "0 0 0 100vmax rgba(2,6,23,0.4)",
           }}
         />
 
         {phase === "begin" && (
-          <button onClick={begin} className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-slate-950/55 text-center text-white">
-            <span className="text-7xl font-semibold">{COPY.beginTitle}</span>
+          <button onClick={begin} className="absolute inset-0 flex flex-col items-center justify-center gap-16 text-center text-white">
+            <span className="text-7xl font-semibold [text-shadow:0_2px_16px_rgba(0,0,0,0.9)]">{COPY.beginTitle}</span>
             <span className="animate-pulse rounded-full bg-amber-400 px-12 py-4 text-3xl font-semibold text-slate-950">Begin</span>
-            <span className="text-xl text-slate-300">{COPY.beginHint}</span>
           </button>
         )}
 
@@ -599,17 +583,9 @@ export default function ElectricGridGame({
 
         {phase === "intro" && card && (
           <Card>
-            <p className="text-2xl uppercase tracking-widest text-slate-300">{COPY.stormComing}</p>
-            <h2 className="text-6xl font-semibold text-amber-300">{storm.severity}</h2>
-            <p className="text-3xl text-white">{storm.name}</p>
-            <p className="max-w-2xl text-2xl text-slate-200">{storm.blurb}</p>
+            <h2 className="text-6xl font-semibold text-amber-300">{storm.name}</h2>
+            <p className="text-3xl text-white">{COPY.prepare}</p>
           </Card>
-        )}
-
-        {phase === "intro" && aftermath && (
-          <p className="pointer-events-none absolute left-1/2 top-1/2 w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-3xl bg-slate-950/80 px-12 py-8 text-center text-4xl leading-snug text-white">
-            {COPY.stormAftermath}
-          </p>
         )}
 
         {phase === "outro" && card && (
@@ -634,5 +610,10 @@ export default function ElectricGridGame({
 }
 
 function Card({ children }: { children: React.ReactNode }) {
-  return <div className="absolute inset-0 flex flex-col items-center justify-center gap-5 bg-slate-950/80 p-10 text-center text-white">{children}</div>;
+  // No full-screen dimming, so the map stays visible; only a panel the size of the text sits behind it.
+  return (
+    <div className="absolute inset-0 flex items-center justify-center p-10 text-center text-white">
+      <div className="flex flex-col items-center gap-5 rounded-[30px] bg-black/75 px-14 py-10">{children}</div>
+    </div>
+  );
 }

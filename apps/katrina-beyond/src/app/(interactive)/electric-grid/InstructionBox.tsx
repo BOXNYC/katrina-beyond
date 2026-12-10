@@ -527,43 +527,43 @@ export default function InstructionBox({
         <rect className="ai-box-container" x={2299} y={985} width={552} height={600} rx={30} fill="#000" fillOpacity={0.741} data-name="Container" />
         <g className="level-5" data-panel={5}>
           <image data-caption href="/electric-grid/ui/touch-the-icons-in-proper-order.png" x={2401} y={1446} width={359} height={92} data-name="touch the icons in proper order" />
-          <image data-step={3} href="/electric-grid/ui/firehouse-original-art-copy.png" x={2545} y={1056} width={64} height={80} data-name="firehouse original art copy" />
-          <image data-step={1} href="/electric-grid/ui/firehouse-original-art-copy-2.png" x={2377} y={1161} width={64} height={80} data-name="firehouse original art copy 2" />
-          <image data-step={5} href="/electric-grid/ui/firehouse-original-art-copy-3.png" x={2563} y={1236} width={64} height={80} data-name="firehouse original art copy 3" />
-          <image data-step={2} href="/electric-grid/ui/police-original-art-copy.png" x={2436} y={1075} width={71} height={77} data-name="police original art copy" />
-          <image data-step={4} href="/electric-grid/ui/police-original-art-copy-2.png" x={2456} y={1246} width={71} height={77} data-name="police original art copy 2" />
+          <image data-step={3} href="/electric-grid/icon-firestation.png" x={2545} y={1056} width={64} height={80} data-name="firehouse original art copy" />
+          <image data-step={1} href="/electric-grid/icon-firestation.png" x={2377} y={1161} width={64} height={80} data-name="firehouse original art copy 2" />
+          <image data-step={5} href="/electric-grid/icon-firestation.png" x={2563} y={1236} width={64} height={80} data-name="firehouse original art copy 3" />
+          <image data-step={2} href="/electric-grid/icon-police.png" x={2436} y={1075} width={71} height={77} data-name="police original art copy" />
+          <image data-step={4} href="/electric-grid/icon-police.png" x={2456} y={1246} width={71} height={77} data-name="police original art copy 2" />
           <image data-hand href="/electric-grid/ui/hand.png" x={2599} y={1261} width={171} height={150} data-name="hand" />
         </g>
         <g className="level-4" data-panel={4}>
           <image data-caption href="/electric-grid/ui/circle-the-icon-groups-in-proper-order.png" x={2356} y={1449} width={440} height={92} data-name="circle the icon groups in proper order" />
           <image data-loop mask={`url(#${mask(4)})`} href="/electric-grid/ui/shape-1.png" x={2370} y={1015} width={349} height={308} data-name="Shape 1" />
-          <image data-step={1} href="/electric-grid/ui/shelter-1-copy.png" x={2470} y={1093} width={65} height={81} data-name="shelter 1 copy" />
-          <image data-step={1} href="/electric-grid/ui/hospital-original-art-copy.png" x={2468} y={1203} width={71} height={70} data-name="hospital original art copy" />
-          <image data-step={1} href="/electric-grid/ui/shelter-1-copy.png" x={2573} y={1132} width={65} height={81} data-name="shelter 1 copy 3" />
+          <image data-step={1} href="/electric-grid/icon-shelter.png" x={2470} y={1093} width={65} height={81} data-name="shelter 1 copy" />
+          <image data-step={1} href="/electric-grid/icon-hospital.png" x={2468} y={1203} width={71} height={70} data-name="hospital original art copy" />
+          <image data-step={1} href="/electric-grid/icon-shelter.png" x={2573} y={1132} width={65} height={81} data-name="shelter 1 copy 3" />
           <image data-hand href="/electric-grid/ui/hand-2.png" x={2602} y={1273} width={155} height={136} data-name="hand" />
         </g>
         <g className="level-3" data-panel={3}>
           <image data-caption href="/electric-grid/ui/circle-icon-groups-to-restore-water-supply.png" x={2343} y={1431} width={471} height={92} data-name="circle icon groups to restore water supply" />
           <image data-loop mask={`url(#${mask(3)})`} href="/electric-grid/ui/shape-1-2.png" x={2355} y={1028} width={369} height={318} data-name="Shape 1" />
-          <image data-step={1} href="/electric-grid/ui/water-original-art-copy.png" x={2483} y={1217} width={76} height={76} data-name="water original art copy" />
-          <image data-step={2} href="/electric-grid/ui/water-original-art-copy-2.png" x={2568} y={1148} width={76} height={76} data-name="water original art copy 2" />
-          <image data-step={3} href="/electric-grid/ui/water-original-art-copy-3.png" x={2453} y={1112} width={76} height={76} data-name="water original art copy 3" />
+          <image data-step={1} href="/electric-grid/icon-water.png" x={2483} y={1217} width={76} height={76} data-name="water original art copy" />
+          <image data-step={2} href="/electric-grid/icon-water.png" x={2568} y={1148} width={76} height={76} data-name="water original art copy 2" />
+          <image data-step={3} href="/electric-grid/icon-water.png" x={2453} y={1112} width={76} height={76} data-name="water original art copy 3" />
           <image data-hand href="/electric-grid/ui/hand-4.png" x={2624} y={1244} width={171} height={150} data-name="hand" />
         </g>
         <g className="level-2" data-panel={2}>
           <PathLines mask={mask(2)} />
-          <image data-step={3} href="/electric-grid/ui/power-original-art-copy.png" x={2374} y={1126} width={77} height={77} data-name="power original art copy" />
-          <image data-step={2} href="/electric-grid/ui/power-original-art-copy-2.png" x={2535} y={1066} width={77} height={77} data-name="power original art copy 2" />
-          <image data-step={1} href="/electric-grid/ui/power-original-art-copy-3.png" x={2662} y={1166} width={77} height={77} data-name="power original art copy 3" />
+          <image data-step={3} href="/electric-grid/icon-power.png" x={2374} y={1126} width={77} height={77} data-name="power original art copy" />
+          <image data-step={2} href="/electric-grid/icon-power.png" x={2535} y={1066} width={77} height={77} data-name="power original art copy 2" />
+          <image data-step={1} href="/electric-grid/icon-power.png" x={2662} y={1166} width={77} height={77} data-name="power original art copy 3" />
           {/* Above the icons it drags across (in the PSD it is below them). */}
           <image data-hand href="/electric-grid/ui/hand-copy.png" x={2623} y={1288} width={157} height={138} data-name="hand copy" />
           <image data-caption href="/electric-grid/ui/connect-the-icons.png" x={2393} y={1472} width={361} height={31} data-name="connect the icons" />
         </g>
         <g className="level-1" data-panel={1}>
           <image data-caption href="/electric-grid/ui/touch-the-icons-in-proper-order-2.png" x={2401} y={1432} width={360} height={92} data-name="touch the icons in proper order" />
-          <image data-step={3} href="/electric-grid/ui/power-original-art-copy-4.png" x={2575} y={1220} width={77} height={77} data-name="power original art copy 4" />
-          <image data-step={1} href="/electric-grid/ui/power-original-art-copy-5.png" x={2386} y={1065} width={77} height={77} data-name="power original art copy 5" />
-          <image data-step={2} href="/electric-grid/ui/power-original-art-copy-6.png" x={2496} y={1132} width={77} height={77} data-name="power original art copy 6" />
+          <image data-step={3} href="/electric-grid/icon-power.png" x={2575} y={1220} width={77} height={77} data-name="power original art copy 4" />
+          <image data-step={1} href="/electric-grid/icon-power.png" x={2386} y={1065} width={77} height={77} data-name="power original art copy 5" />
+          <image data-step={2} href="/electric-grid/icon-power.png" x={2496} y={1132} width={77} height={77} data-name="power original art copy 6" />
           <image data-hand href="/electric-grid/ui/hand-5.png" x={2601} y={1256} width={157} height={138} data-name="hand" />
         </g>
         <g className="instruction-message" role="status" aria-live="polite">
