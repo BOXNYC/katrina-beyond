@@ -47,3 +47,6 @@ next-env.d.ts
 # temp md files
 UPDATE.md
 UPDATE-*.md
+
+# evac files
+/src/app/(interactive)/evacuation/(Footage)

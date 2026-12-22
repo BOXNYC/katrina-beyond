@@ -1,0 +1,396 @@
+{
+ "canvas": [
+  3840,
+  2160
+ ],
+ "layers": {
+  "scene/bg.png": {
+   "x": 0,
+   "y": 0,
+   "w": 3840,
+   "h": 2160
+  },
+  "scene/house.png": {
+   "x": 27,
+   "y": 309,
+   "w": 3522,
+   "h": 1121
+  },
+  "prep/garbage-can.png": {
+   "x": 436,
+   "y": 1055,
+   "w": 204,
+   "h": 267
+  },
+  "prep/garbage-shadow.png": {
+   "x": 415,
+   "y": 1289,
+   "w": 231,
+   "h": 49
+  },
+  "prep/garbage-arrows.png": {
+   "x": 363,
+   "y": 1119,
+   "w": 319,
+   "h": 139
+  },
+  "prep/flowers-outside.png": {
+   "x": 656,
+   "y": 733,
+   "w": 260,
+   "h": 159
+  },
+  "prep/flowers-inside.png": {
+   "x": 1265,
+   "y": 1016,
+   "w": 209,
+   "h": 99
+  },
+  "prep/flowers-target.png": {
+   "x": 1265,
+   "y": 1016,
+   "w": 209,
+   "h": 99
+  },
+  "prep/flowers-arrow.png": {
+   "x": 525,
+   "y": 750,
+   "w": 166,
+   "h": 139
+  },
+  "prep/drain-dirty.png": {
+   "x": 2431,
+   "y": 1186,
+   "w": 645,
+   "h": 240
+  },
+  "prep/drain-arrows.png": {
+   "x": 2588,
+   "y": 1166,
+   "w": 356,
+   "h": 166
+  },
+  "prep/oak-tree.png": {
+   "x": -909,
+   "y": -381,
+   "w": 2665,
+   "h": 1848
+  },
+  "prep/tree-arrows.png": {
+   "x": 370,
+   "y": 391,
+   "w": 382,
+   "h": 413
+  },
+  "prep/shutter-open.png": {
+   "x": 969,
+   "y": 784,
+   "w": 47,
+   "h": 191
+  },
+  "prep/shutter-closed-1.png": {
+   "x": 1015,
+   "y": 784,
+   "w": 84,
+   "h": 191
+  },
+  "prep/shutter-closed-2.png": {
+   "x": 1370,
+   "y": 805,
+   "w": 117,
+   "h": 184
+  },
+  "prep/shutter-closed-3.png": {
+   "x": 1907,
+   "y": 812,
+   "w": 118,
+   "h": 174
+  },
+  "prep/shutter-closed-4.png": {
+   "x": 2175,
+   "y": 863,
+   "w": 72,
+   "h": 108
+  },
+  "prep/shutter-arrows.png": {
+   "x": 995,
+   "y": 618,
+   "w": 1290,
+   "h": 229
+  },
+  "prep/chair-outside.png": {
+   "x": 858,
+   "y": 898,
+   "w": 175,
+   "h": 207
+  },
+  "prep/chair-shadow-outside.png": {
+   "x": 858,
+   "y": 1090,
+   "w": 181,
+   "h": 23
+  },
+  "prep/chair-reflection-outside.png": {
+   "x": 860,
+   "y": 1089,
+   "w": 173,
+   "h": 64
+  },
+  "prep/chair-inside.png": {
+   "x": 1488,
+   "y": 914,
+   "w": 175,
+   "h": 207
+  },
+  "prep/chair-shadow-inside.png": {
+   "x": 1488,
+   "y": 1106,
+   "w": 181,
+   "h": 23
+  },
+  "prep/chair-reflection-inside.png": {
+   "x": 1490,
+   "y": 1105,
+   "w": 173,
+   "h": 64
+  },
+  "prep/chair-target.png": {
+   "x": 1495,
+   "y": 915,
+   "w": 163,
+   "h": 206
+  },
+  "prep/chair-arrow.png": {
+   "x": 722,
+   "y": 922,
+   "w": 166,
+   "h": 139
+  },
+  "prep/boston-outside.png": {
+   "x": 832,
+   "y": 1237,
+   "w": 183,
+   "h": 142
+  },
+  "prep/boston-shadow-outside.png": {
+   "x": 845,
+   "y": 1348,
+   "w": 183,
+   "h": 36
+  },
+  "prep/boston-inside.png": {
+   "x": 1672,
+   "y": 977,
+   "w": 183,
+   "h": 142
+  },
+  "prep/boston-shadow-inside.png": {
+   "x": 1685,
+   "y": 1088,
+   "w": 183,
+   "h": 36
+  },
+  "prep/boston-target.png": {
+   "x": 1694,
+   "y": 978,
+   "w": 138,
+   "h": 139
+  },
+  "prep/boston-arrow.png": {
+   "x": 1071,
+   "y": 1218,
+   "w": 166,
+   "h": 139
+  },
+  "prep/leaves.png": {
+   "x": 2338,
+   "y": 453,
+   "w": 813,
+   "h": 132
+  },
+  "prep/leaves-2.png": {
+   "x": 2440,
+   "y": 468,
+   "w": 697,
+   "h": 111
+  },
+  "prep/leaves-arrow.png": {
+   "x": 2635,
+   "y": 321,
+   "w": 335,
+   "h": 185
+  },
+  "prep/bin-in-place.png": {
+   "x": 1867,
+   "y": 1017,
+   "w": 204,
+   "h": 106
+  },
+  "prep/bin-target.png": {
+   "x": 1867,
+   "y": 1017,
+   "w": 205,
+   "h": 106
+  },
+  "prep/bin-shadow.png": {
+   "x": 1884,
+   "y": 1116,
+   "w": 169,
+   "h": 11
+  },
+  "kit/bin-closed.png": {
+   "x": 271,
+   "y": 1536,
+   "w": 1003,
+   "h": 557
+  },
+  "kit/bin-open.png": {
+   "x": 271,
+   "y": 1536,
+   "w": 1003,
+   "h": 557
+  },
+  "kit/drag-arrow.png": {
+   "x": 423,
+   "y": 1953,
+   "w": 79,
+   "h": 77
+  },
+  "kit/target-ring.png": {
+   "x": 793,
+   "y": 1619,
+   "w": 174,
+   "h": 174
+  },
+  "kit/games-and-books.png": {
+   "x": 1684,
+   "y": 1582,
+   "w": 532,
+   "h": 338
+  },
+  "kit/radio.png": {
+   "x": 1730,
+   "y": 1569,
+   "w": 442,
+   "h": 351
+  },
+  "kit/medication.png": {
+   "x": 1731,
+   "y": 1590,
+   "w": 425,
+   "h": 313
+  },
+  "kit/first-aid.png": {
+   "x": 1733,
+   "y": 1593,
+   "w": 418,
+   "h": 303
+  },
+  "kit/matches-and-lighter.png": {
+   "x": 1499,
+   "y": 1605,
+   "w": 494,
+   "h": 277
+  },
+  "kit/candles.png": {
+   "x": 2049,
+   "y": 1571,
+   "w": 348,
+   "h": 325
+  },
+  "kit/flashlight.png": {
+   "x": 1636,
+   "y": 1596,
+   "w": 479,
+   "h": 261
+  },
+  "kit/batteries.png": {
+   "x": 2006,
+   "y": 1675,
+   "w": 228,
+   "h": 212
+  },
+  "kit/opener.png": {
+   "x": 1732,
+   "y": 1624,
+   "w": 434,
+   "h": 292
+  },
+  "kit/water.png": {
+   "x": 1744,
+   "y": 1592,
+   "w": 412,
+   "h": 324
+  },
+  "kit/food.png": {
+   "x": 1726,
+   "y": 1577,
+   "w": 447,
+   "h": 350
+  },
+  "ui/icon-tap.png": {
+   "x": 3287,
+   "y": 437,
+   "w": 71,
+   "h": 98
+  },
+  "ui/icon-drag.png": {
+   "x": 3452,
+   "y": 449,
+   "w": 82,
+   "h": 80
+  },
+  "ui/icon-lasso.png": {
+   "x": 3607,
+   "y": 439,
+   "w": 113,
+   "h": 108
+  },
+  "car/motion-umbra.png": {
+   "x": 8,
+   "y": 851,
+   "w": 1873,
+   "h": 229
+  },
+  "car/motion-penumbra.png": {
+   "x": 116,
+   "y": 945,
+   "w": 1571,
+   "h": 113
+  },
+  "car/motion-car.png": {
+   "x": 55,
+   "y": 403,
+   "w": 1801,
+   "h": 623
+  },
+  "car/motion-driver.png": {
+   "x": 673,
+   "y": 431,
+   "w": 350,
+   "h": 184
+  },
+  "car/motion-popeye.png": {
+   "x": 824,
+   "y": 439,
+   "w": 563,
+   "h": 150
+  },
+  "car/motion-wheel-back.png": {
+   "x": 1335,
+   "y": 801,
+   "w": 189,
+   "h": 189
+  },
+  "car/motion-wheel-front.png": {
+   "x": 260,
+   "y": 799,
+   "w": 189,
+   "h": 189
+  }
+ },
+ "motionCanvas": [
+  1881,
+  1500
+ ]
+}
