@@ -7,8 +7,6 @@ export type Interaction = "tap" | "connect" | "circle";
 
 export type Storm = {
   name: string;
-  severity: string;
-  blurb: string;
   levels: Record<LevelNumber, OutageStep[]>;
 };
 
@@ -16,7 +14,7 @@ export type LevelInfo = {
   interaction: Interaction;
   types: FacilityType[];
   instruction: "level-1" | "level-2" | "level-3" | "level-4" | "level-5";
-  /** Text shown under the level box. PLACEHOLDER copy; "\n" is a line break (2 lines max). */
+  /** Text shown under the level box. PLACEHOLDER copy; "\n" is a line break (3 lines max). */
   message: string;
   /** Level-indicator slots (1-based) lit once this level starts. */
   slots: number[];
@@ -28,7 +26,7 @@ export const LEVEL_INFO: Record<LevelNumber, LevelInfo> = {
     interaction: "tap",
     types: ["power"],
     instruction: "level-1",
-    message: "level one... restoration of\npower to the region",
+    message: "LEVEL ONE... repair\ndamaged power stations",
     slots: [1],
     title: "Power stations",
   },
@@ -36,7 +34,7 @@ export const LEVEL_INFO: Record<LevelNumber, LevelInfo> = {
     interaction: "connect",
     types: ["power"],
     instruction: "level-2",
-    message: "level two... reconnecting the\npower grid across the region",
+    message: "LEVEL TWO... reconnect\npower transmission\nbetween affected stations",
     slots: [1, 2],
     title: "Transmission lines",
   },
@@ -44,7 +42,7 @@ export const LEVEL_INFO: Record<LevelNumber, LevelInfo> = {
     interaction: "circle",
     types: ["water"],
     instruction: "level-3",
-    message: "level three... restoration of\nwater to the region",
+    message: "LEVEL THREE... restoration\nof water supply\nto the region",
     slots: [1, 2, 3],
     title: "Water facilities",
   },
@@ -52,7 +50,7 @@ export const LEVEL_INFO: Record<LevelNumber, LevelInfo> = {
     interaction: "circle",
     types: ["hospital", "shelter"],
     instruction: "level-4",
-    message: "level four... restoration of\npower to hospitals and shelters",
+    message: "LEVEL FOUR... bring hospitals\nand shelters back online",
     slots: [1, 2, 3, 4, 5],
     title: "Hospitals and shelters",
   },
@@ -60,7 +58,7 @@ export const LEVEL_INFO: Record<LevelNumber, LevelInfo> = {
     interaction: "tap",
     types: ["police", "fire"],
     instruction: "level-5",
-    message: "level five... restoration of\npolice and fire stations",
+    message: "LEVEL FIVE... bring police\nand fire stations back online",
     slots: [1, 2, 3, 4, 5, 6, 7],
     title: "Police and fire stations",
   },
@@ -71,15 +69,13 @@ export const LEVEL_NUMBERS: LevelNumber[] = [1, 2, 3, 4, 5];
 const s = (...ids: string[]): OutageStep => ({ facilityIds: ids });
 
 /**
- * TEMPORARY content: names, severities and outage picks are placeholders until the team supplies the real ones.
+ * TEMPORARY content: outage picks are placeholders until the team supplies the real ones.
  * Facility ids come from electricGridFacilities.ts. Circle levels use groups of 2-4 that are spatially clustered (level 4 mixes a hospital with a shelter in each group).
  * Run the checks in `validateStorms()` after editing.
  */
 export const STORMS: Storm[] = [
   {
-    name: "Tropical Storm Alma",
-    severity: "Tropical Storm",
-    blurb: "Heavy rain and strong winds are heading for the city.",
+    name: "Tropical Storm",
     levels: {
       1: [s("power-6"), s("power-5"), s("power-4")],
       2: [s("power-10"), s("power-11"), s("power-7")],
@@ -89,9 +85,7 @@ export const STORMS: Storm[] = [
     },
   },
   {
-    name: "Hurricane Bruno",
-    severity: "Category 1 Hurricane",
-    blurb: "Winds over 75 miles per hour are expected to damage power lines.",
+    name: "Category 1 Storm",
     levels: {
       1: [s("power-10"), s("power-11"), s("power-12"), s("power-6")],
       2: [s("power-3"), s("power-4"), s("power-5"), s("power-1")],
@@ -101,9 +95,7 @@ export const STORMS: Storm[] = [
     },
   },
   {
-    name: "Hurricane Celia",
-    severity: "Category 3 Hurricane",
-    blurb: "A major hurricane is on the way, with damaging winds and storm surge.",
+    name: "Category 3 Storm",
     levels: {
       1: [s("power-16"), s("power-17"), s("power-18"), s("power-14"), s("power-13"), s("power-12")],
       2: [s("power-11"), s("power-19"), s("power-20"), s("power-21")],
@@ -113,9 +105,7 @@ export const STORMS: Storm[] = [
     },
   },
   {
-    name: "Hurricane Dalia",
-    severity: "Category 5 Hurricane",
-    blurb: "The strongest kind of hurricane is about to make landfall.",
+    name: "Category 5 Storm",
     levels: {
       1: [s("power-21"), s("power-20"), s("power-19"), s("power-7"), s("power-15"), s("power-14")],
       2: [s("power-16"), s("power-17"), s("power-18"), s("power-13"), s("power-12"), s("power-11")],
@@ -271,15 +261,14 @@ export function validateStorms(): string[] {
 
 /** TEMPORARY copy. */
 export const COPY = {
-  beginTitle: "Restore the Grid",
-  beginHint: "Touch to begin",
-  stormComing: "A storm is coming",
-  stormAftermath: "The storm has knocked out power and utilities and it's up to you to restore services to the region.",
-  outroTitle: "The lights are back on!",
-  outroBody: "You restored power in the same order it was lost. Real crews do this every storm: hospitals, water and shelters first, so people stay safe.",
-  exit: "Exit",
+  beginTitle: "Restore the Electric Grid",
+  prepare: "Prepare for Electrical Outages",
+  /** Typed under the level box; "\n" is a line break. */
+  stormAftermath: "The storm has knocked out\npower and utilities and it's\nup to you to restore services\nto the region.",
+  outroTitle: "Restoration Complete!",
+  outroBody: "All Systems Back Online",
+  exit: "Restart",
   replay: "Replay outages",
-  watching: "Watch the order the power goes out...",
   tooMany: "That loop caught too many. Circle up to 4 at a time.",
 };
 

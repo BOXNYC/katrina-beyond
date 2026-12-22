@@ -136,7 +136,7 @@ export default function LevelMessage({
         viewBox="57 239 662 122"
         xmlns="http://www.w3.org/2000/svg"
         className={["current-message", className].filter(Boolean).join(" ")}
-        style={{ position: "absolute", left: "1.9441%", top: "14.5024%", width: "22.5784%", height: "7.4029%", pointerEvents: "none", overflow: "visible", ...style }}
+        style={{ position: "absolute", left: "3.3083%", top: "15.7160%", width: "22.5784%", height: "7.4029%", pointerEvents: "none", overflow: "visible", ...style }}
         {...svgProps}
       >
         <text

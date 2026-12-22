@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { stormZones, type Storm } from "@/lib/electricGridStorms";
+import type { Storm } from "@/lib/electricGridStorms";
 
 /**
  * Modal shown after "Begin": the player picks which storm to play. Covers the map area of its
@@ -44,7 +44,7 @@ export default function StormPicker({ storms, onPick, onBack }: { storms: Storm[
       aria-modal="true"
       aria-labelledby="storm-picker-title"
       onKeyDown={onKeyDown}
-      className="storm-picker-fade absolute inset-0 flex flex-col items-center justify-center gap-8 bg-black/75 p-10 text-center text-white"
+      className="storm-picker-fade absolute inset-0 flex flex-col items-center justify-center gap-8 p-10 text-center text-white"
       style={{ fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif' }}
     >
       <style>{`
@@ -52,30 +52,21 @@ export default function StormPicker({ storms, onPick, onBack }: { storms: Storm[
         .storm-picker-fade { animation: storm-picker-fade 300ms ease-out both }
         @media (prefers-reduced-motion: reduce) { .storm-picker-fade { animation: none } }
       `}</style>
-      <h2 id="storm-picker-title" className="text-6xl font-semibold">
-        Choose a storm
+      <h2 id="storm-picker-title" className="text-6xl font-semibold [text-shadow:0_2px_16px_rgba(0,0,0,0.9)]">
+        Select Storm Size
       </h2>
       <ul className="flex w-full max-w-4xl flex-col gap-4">
-        {storms.map((storm, i) => {
-          const zones = stormZones(storm).length;
-          return (
-            <li key={storm.name}>
-              <button
-                type="button"
-                onClick={() => onPick(i)}
-                className="flex min-h-24 w-full items-center justify-between gap-6 rounded-[30px] bg-black/75 px-10 py-4 text-left text-white ring-2 ring-white/30 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300 active:bg-white/25"
-              >
-                <span className="flex flex-col">
-                  <span className="text-4xl font-semibold">{storm.name}</span>
-                  <span className="text-2xl text-slate-300">{storm.severity}</span>
-                </span>
-                <span className="shrink-0 text-2xl text-slate-300">
-                  {zones} {zones === 1 ? "area" : "areas"} hit
-                </span>
-              </button>
-            </li>
-          );
-        })}
+        {storms.map((storm, i) => (
+          <li key={storm.name}>
+            <button
+              type="button"
+              onClick={() => onPick(i)}
+              className="flex min-h-24 w-full items-center justify-center rounded-[30px] bg-black/75 px-10 py-4 text-4xl font-semibold text-white ring-2 ring-white/30 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300 active:bg-white/25"
+            >
+              {storm.name}
+            </button>
+          </li>
+        ))}
       </ul>
       {onBack && (
         <button

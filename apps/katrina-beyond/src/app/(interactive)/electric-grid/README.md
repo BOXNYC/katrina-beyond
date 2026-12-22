@@ -66,7 +66,7 @@ Each facility type is used by one level (Levels 4 and 5 use two).
 ## 4. Game Flow
 
 ### 4.1 Intro
-1. "A storm is coming" message displays the storm's **severity**.
+1. A card shows the storm size (e.g. "Category 1 Storm") and "Prepare for Electrical Outages".
 2. **Establishing shot** (`INTRO_ESTABLISH_MS`): the map with the storm's zones (still blue), **all 20 zone name labels** (whether or not the zone is in the storm) and the **level-1 power station icons** fade in. Labels are PNGs in `public/electric-grid/zone-labels/` (canvas = the map viewBox, positions in `ZONE_LABELS` in `ElectricGridMap.tsx`); every on-canvas zone gets one, and English Turn, Waggerman and Kenner (off the canvas in the PSD) are not rendered.
 3. A **storm with a weather-service Doppler radar look** fades in over the zones with outages (`INTRO_STORM_MS`). It does **not** slide in; it builds up in place and keeps churning while visible.
    - Rendered with a **WebGL fragment shader on a `<canvas>` overlay** above the map (`stormRadar.ts`), not SVG. Falls back to no storm if WebGL is unavailable.
@@ -75,8 +75,8 @@ Each facility type is used by one level (Levels 4 and 5 use two).
    - **Moves like a real radar loop**: the whole system drifts east to west (slightly north) while it's visible. The cells creep slowly along that heading and the rain texture streams through them faster. Movement is subtle; cells stay over their zones.
    - Intensity = soft cell falloff + slowly drifting, domain-warped noise, quantized onto the color bands.
    - **One cell per outage zone**, each the same size as its zone, with soft, feathered edges. Zones without outages get no storm. Cells are not masked to the zone shapes.
-4. When the storm has passed it **fades away** (the power is still on while it is overhead), then the affected power stations **go out one by one**. After the message, the **zone labels hide** and the zones **and their icons pop off in sequence** (`popOffZones`): the reverse of the outro's pop-on order (outer rings first, clockwise), one every `INTRO_POP_MS` with the outro's `zoneTick` sound.
-5. A centered message (shown after the outages) (`COPY.stormAftermath`: "The storm has knocked out power and utilities and it's up to you to restore services to the region.") shows for `INTRO_MESSAGE_MS`, then level 1 starts.
+4. When the storm has passed it **fades away** (the power is still on while it is overhead), then the affected power stations **go out one by one**. After the message (step 5), the **zone labels hide** and the zones **and their icons pop off in sequence** (`popOffZones`): the reverse of the outro's pop-on order (outer rings first, clockwise), one every `INTRO_POP_MS` with the outro's `zoneTick` sound.
+5. After the outages, `COPY.stormAftermath` types out under the level box, stays for `INTRO_MESSAGE_MS`, then level 1 starts.
 
 ### 4.2 Levels
 
@@ -93,7 +93,7 @@ The level indicator is cumulative: it reveals one more level each time the playe
 **Level intro (linear, each step starts when the previous finishes):**
 1. The level description (`LEVEL_INFO[n].message`) types out under a **spotlight** (the rest of the screen dims, the panel gets an amber outline).
 2. The spotlight moves to the instruction panel, which fades in and has its caption "typed" (revealed left to right in steps). While shown, its art demonstrates the gesture on a loop (`startDemo` in `InstructionBox.tsx`): starting as the caption begins typing and repeating after a ~3 s hold on the design, the icons dim and the hand taps them in order (levels 1, 5), drags the dotted line through them (level 2) or circles them, drawing the dashed loop (levels 3, 4), lighting each icon as it is reached, then ends back on the design. Off with `prefers-reduced-motion`. The instruction is hidden during the previous level's payoff so it appears fresh here.
-3. The spotlight lifts, the level's icons appear and the outage sequence plays ("Watching..."), then play begins.
+3. The spotlight lifts, the level's icons appear and the outage sequence plays, then play begins.
 The spotlight glides slowly between its two targets (`SPOT_MOVE_MS`, 3.6 s); when it fades in it is placed at its target unseen. **Outage sequence colors:** each step's pulse ring uses a Simon color by step (blue, green, red, yellow, repeating; `SIMON_COLORS`) with a matching chime (`simonChime`), and the wrong-move hint ring uses the color of the step it is pointing at. **Level 2 (connect)** keeps its power stations active (not greyed, since power was just restored) and shows the order as a dotted guide path drawn through them (`showGuidePath`) that then fades off, with each station's color pulse and chime as the line reaches it; replay does the same. **Wrong move:** just the buzz, then the next correct move is ringed; no message in the instruction panel. Input is blocked during all three steps (phase `briefing`, then `watch`). All timers are tied to the run token, so reset/level change/unmount cancels them. With `prefers-reduced-motion` text and captions appear at once and the spotlight does not animate. The spotlight is a simple overlay in `ElectricGridGame.tsx` (`SPOTLIGHTS` holds the two target boxes as % of the map).
 
 **Payoff sounds** (synthesized with WebAudio in `src/lib/electricGridSound.ts`, no audio files; all respect `setMuted`): every level completion (including level 5) plays `levelJingle` (~3 s melodic phrase with bass and a closing chord); the outro's final reveal plays `finalJingle` (~6 s two-part fanfare ending on a held chord with sparkle).
@@ -107,7 +107,7 @@ The spotlight glides slowly between its two targets (`SPOT_MOVE_MS`, 3.6 s); whe
 2. **All active zones turn off** one at a time, from the map center outward and counter-clockwise: zones are grouped into 400-unit distance bands from the map center, and within a band go counter-clockwise (on screen) starting from due east (`hideZonesOutward`). Each zone switching off plays a short falling whoosh-tick (`zoneTick`, pitch sweeping down across the run) in sync with the 300ms stagger. The zone tint fades back in at a stronger opacity than the normal faint one (`OUTRO_ZONE_OPACITY` 0.3 vs 0.141 in `ElectricGridMap.tsx`, with the other zones held at their old look) so it is clearly visible.
 3. **Every icon grows back on** in a random order (`growFacilities`: shuffled each run, each icon fades in while scaling up from nothing) spread over `OUTRO_GROW_MS` (12 s), each with a rising `popTick`. `finalJingle` starts so its closing chord lands as the last icon does, then the water flow directions show and all icons throb with staggered timing before the card.
 4. A completion message is shown.
-5. A button appears to exit; pressing it **restarts the experience** at the **"Begin"** button.
+5. A **Restart** button appears; pressing it **restarts the experience** at the **"Begin"** button.
 
 All text uses Helvetica Neue (falling back to Helvetica, Arial, sans-serif); the Geist fonts were removed from the app.
 
@@ -115,7 +115,7 @@ All text uses Helvetica Neue (falling back to Helvetica, Arial, sans-serif); the
 
 ## 5. Inactivity Reset
 
-- **After the game completes there is no "Are you still there?" prompt.** The final card's Exit button (or 20 s without a tap, `OUTRO_CARD_MS`) fades the screen to black (`FADE_MS`) and back in to the begin page.
+- **After the game completes there is no "Are you still there?" prompt.** The final card's Restart button (or 20 s without a tap, `OUTRO_CARD_MS`) fades the screen to black (`FADE_MS`) and back in to the begin page.
 - **Begin-page screensaver:** after 45 s without interaction on the begin page (60 s when arriving from a finished game) random storms' Doppler radar (`showStorm`, no other animation) fades in over the map, holds, fades out, pauses and repeats until the screen is touched.
 
 - The timer runs only during level play (briefing / watch / play / level-done); it is off on the Begin and storm-picker screens, during the intro, storm and outro animations, and on the final completion card, and restarts each time it becomes active.
@@ -136,12 +136,12 @@ type Facility = { id: string; type: FacilityType; x: number; y: number; zoneId: 
 type OutageStep = { facilityIds: string[] }; // 1 id = single, 2–4 ids = group
 
 type Storm = {
-  severity: string;
+  name: string; // the storm size shown to the player
   levels: Record<1 | 2 | 3 | 4 | 5, OutageStep[]>; // ≤ 6 outages, ≤ 3 groups per level (level 4 groups mix a hospital and a shelter)
 };
 ```
 
-- 4 `Storm` definitions: the player picks one each play from a "Choose a storm" modal shown after Begin (no rotation); it lists name, severity and number of areas hit, and Back/Escape returns to the begin card.
+- 4 `Storm` definitions: the player picks one each play from a "Select Storm Size" modal shown after Begin (no rotation); it lists each storm size, and Back/Escape returns to the begin card.
 
 ---
 

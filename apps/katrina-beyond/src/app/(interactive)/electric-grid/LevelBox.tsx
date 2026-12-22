@@ -109,7 +109,7 @@ export default function LevelBox({
         viewBox="44 60 688 163"
         xmlns="http://www.w3.org/2000/svg"
         className={["level-completion-box", className].filter(Boolean).join(" ")}
-        style={{ position: "absolute", left: "1.5007%", top: "3.6408%", width: "23.4652%", height: "9.8908%", pointerEvents: "none", ...style }}
+        style={{ position: "absolute", left: "2.8649%", top: "4.8544%", width: "23.4652%", height: "9.8908%", pointerEvents: "none", ...style }}
         {...svgProps}
       >
         <rect className="container" x={46} y={61} width={684} height={160} rx={30} fill="#000" fillOpacity={0.749} data-name="Container" />
