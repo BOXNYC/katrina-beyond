@@ -15,6 +15,7 @@ export default function PanelArrow({ x, y }: { x: number; y: number }) {
           top: y - H / 2,
           width: W,
           height: H,
+          zIndex: 60,
           animation: "arrow-nudge 0.9s ease-in-out infinite",
         }}
       >

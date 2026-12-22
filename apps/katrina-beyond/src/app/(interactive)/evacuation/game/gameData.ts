@@ -365,7 +365,7 @@ export const SECTIONS: Section[] = [
       {
         kind: "pack",
         rowId: "pet",
-        cluster: cluster(["misc/boston-terrier-with-red-collar.png"], 80),
+        cluster: cluster(["misc/boston-terrier-with-red-collar.png"], 160),
         caption: [],
       },
     ],

@@ -22,7 +22,7 @@ const ARROWS: Record<Arrow, LayerKey> = {
   tree: "prep/tree-arrows.png",
 };
 
-function Layer({ k, show = true, pulse }: { k: LayerKey; show?: boolean; pulse?: boolean }) {
+function Layer({ k, show = true, pulse, z }: { k: LayerKey; show?: boolean; pulse?: boolean; z?: number }) {
   const r = LAYERS[k];
   return (
     // eslint-disable-next-line @next/next/no-img-element
@@ -37,6 +37,7 @@ function Layer({ k, show = true, pulse }: { k: LayerKey; show?: boolean; pulse?:
         width: r.w,
         height: r.h,
         maxWidth: "none",
+        zIndex: z,
         pointerEvents: "none",
         opacity: show ? 1 : 0,
         transition: "opacity 300ms",
@@ -57,12 +58,17 @@ export default function Scene({ flags, dragging = null, arrow = null, children }
     <div className="absolute inset-0" style={{ pointerEvents: "none" }}>
       <style>{`@keyframes evac-pulse{0%,100%{opacity:1;transform:translateY(0)}50%{opacity:.55;transform:translateY(7px)}}`}</style>
       <Layer k="scene/bg.png" />
-      <Layer k="prep/oak-tree.png" />
       <Layer k="scene/house.png" />
       <Layer k="prep/garbage-shadow.png" show={garbageOn} />
       <Layer k="prep/garbage-can.png" show={garbageOn} />
       <Layer k="prep/flowers-outside.png" show={flowersOut} />
       <Layer k="prep/flowers-inside.png" show={flags.flowersInside} />
+      <Layer k="prep/drain-dirty.png" show={!flags.drainCleared} />
+      <Layer k="prep/oak-tree.png" />
+      <Layer k="prep/shutter-open.png" />
+      {flags.shuttersClosed.map((closed, i) => (
+        <Layer key={i} k={`prep/shutter-closed-${i + 1}.png` as LayerKey} show={closed} />
+      ))}
       <Layer k="prep/chair-shadow-outside.png" show={chairOut} />
       <Layer k="prep/chair-reflection-outside.png" show={chairOut} />
       <Layer k="prep/chair-outside.png" show={chairOut} />
@@ -74,14 +80,9 @@ export default function Scene({ flags, dragging = null, arrow = null, children }
       <Layer k="prep/boston-shadow-inside.png" show={flags.petInside} />
       <Layer k="prep/boston-inside.png" show={flags.petInside} />
       <Layer k="prep/leaves.png" show={!flags.leavesCleared} />
-      <Layer k="prep/drain-dirty.png" show={!flags.drainCleared} />
-      <Layer k="prep/shutter-open.png" />
-      {flags.shuttersClosed.map((closed, i) => (
-        <Layer key={i} k={`prep/shutter-closed-${i + 1}.png` as LayerKey} show={closed} />
-      ))}
       <Layer k="prep/bin-shadow.png" show={flags.binInPlace} />
       <Layer k="prep/bin-in-place.png" show={flags.binInPlace} />
-      {arrow && <Layer key={arrow} k={ARROWS[arrow]} pulse />}
+      {arrow && <Layer key={arrow} k={ARROWS[arrow]} pulse z={20} />}
       <div className="absolute inset-0" style={{ zIndex: 10, pointerEvents: "auto" }}>
         {children}
       </div>

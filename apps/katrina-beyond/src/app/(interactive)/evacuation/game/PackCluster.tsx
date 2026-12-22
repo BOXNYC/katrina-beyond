@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { PANEL } from "./types";
 import type { Cluster, Pt } from "./types";
+import { DRAG_OUTLINE } from "./outline";
 import { useDrag } from "./useDrag";
 
 const DROP_RADIUS = 70;
@@ -23,6 +24,7 @@ type Props = {
 export default function PackCluster({ cluster, caption, center, target, boldCaption, onComplete, onPoke }: Props) {
   const [shown, setShown] = useState(false);
   const [accepted, setAccepted] = useState(false);
+  const [press, setPress] = useState(0);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -59,6 +61,7 @@ export default function PackCluster({ cluster, caption, center, target, boldCapt
         {...bind}
         onPointerDown={(e) => {
           onPoke?.();
+          if (!accepted) setPress((n) => n + 1);
           bind.onPointerDown(e);
         }}
         className="absolute"
@@ -76,6 +79,8 @@ export default function PackCluster({ cluster, caption, center, target, boldCapt
           filter: dragging ? "drop-shadow(0 10px 14px rgba(0,0,0,.45))" : undefined,
         }}
       >
+        <style>{`@keyframes press-pop{0%{transform:scale(1)}40%{transform:scale(.9)}100%{transform:scale(1)}}`}</style>
+        <div key={press} className="absolute inset-0" style={{ animation: press ? "press-pop 220ms ease-out" : undefined }}>
         {cluster.images.map((img, i) => (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -84,9 +89,10 @@ export default function PackCluster({ cluster, caption, center, target, boldCapt
             alt=""
             draggable={false}
             className="pointer-events-none absolute select-none"
-            style={{ left: img.x, top: img.y, width: img.w, height: img.h, objectFit: "contain" }}
+            style={{ left: img.x, top: img.y, width: img.w, height: img.h, objectFit: "contain", filter: DRAG_OUTLINE }}
           />
         ))}
+        </div>
       </div>
       <div
         className="pointer-events-none absolute text-center whitespace-nowrap"

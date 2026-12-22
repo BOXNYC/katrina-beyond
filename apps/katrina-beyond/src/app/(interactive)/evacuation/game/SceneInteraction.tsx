@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import LassoLayer from "./LassoLayer";
+import { DRAG_OUTLINE } from "./outline";
 import { lassoCoverage, padRect, rectCenter, rectContains } from "./geometry";
 import { HOTSPOTS, LASSO_COVERAGE, LAYERS, WINDOWS, type LayerKey } from "./sceneLayout";
 import { useDrag } from "./useDrag";
@@ -117,6 +118,7 @@ function DragObject({
   const box = padRect(unionRect(rects), HANDLE_PAD);
   const [land, setLand] = useState<Pt | null>(null);
   const [gone, setGone] = useState(false);
+  const [press, setPress] = useState(0);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => void (timer.current && clearTimeout(timer.current)), []);
 
@@ -144,7 +146,11 @@ function DragObject({
     [dragKey, source, target, accept, onDragging, onComplete],
   );
 
-  const drag = useDrag({ disabled: done || gone || land !== null, onDrop, onStart: () => onDragging(dragKey) });
+  const drag = useDrag({ disabled: done || gone || land !== null, onDrop, onStart: () => {
+      setPress((n) => n + 1);
+      onDragging(dragKey);
+    },
+  });
 
   if (done || gone) return null;
 
@@ -164,13 +170,15 @@ function DragObject({
         height: box.h,
         pointerEvents: "auto",
         cursor: "grab",
-        transform: `translate(${tx}px, ${ty}px) scale(${lifted ? 1.06 : 1})`,
+        transform: `translate(${tx}px, ${ty}px)`,
         transition: drag.settling || land ? "transform 250ms ease-out, opacity 250ms ease-out" : "none",
         opacity: land && dragKey === "garbage" ? 0 : 1,
         filter: lifted ? "drop-shadow(0 10px 8px rgba(0,0,0,.45))" : undefined,
         zIndex: lifted ? 5 : 1,
       }}
     >
+      <style>{`@keyframes press-pop{0%{transform:scale(1)}40%{transform:scale(.9)}100%{transform:scale(1)}}`}</style>
+      <div key={press} style={{ position: "absolute", inset: 0, animation: press ? "press-pop 220ms ease-out" : undefined }}>
       {DRAG_LAYERS[dragKey].map((k) => {
         const r = LAYERS[k] as Rect;
         return (
@@ -180,10 +188,11 @@ function DragObject({
             src={`${ART}/${k}`}
             alt=""
             draggable={false}
-            style={{ position: "absolute", left: r.x - box.x, top: r.y - box.y, width: r.w, height: r.h, pointerEvents: "none" }}
+            style={{ position: "absolute", left: r.x - box.x, top: r.y - box.y, width: r.w, height: r.h, pointerEvents: "none", filter: /shadow|reflection/.test(k) ? undefined : DRAG_OUTLINE }}
           />
         );
       })}
+      </div>
     </div>
   );
 }

@@ -15,6 +15,7 @@ export default function TargetRing({ x, y, size = 90 }: { x: number; y: number; 
           top: y - box / 2,
           width: box,
           height: box,
+          zIndex: 60,
           animation: "ring-pulse 1.4s ease-in-out infinite",
         }}
       >
