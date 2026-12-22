@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import BottomPanel from "./game/BottomPanel";
 import Header from "./game/Header";
 import Scene from "./game/Scene";
 import SceneInteraction from "./game/SceneInteraction";
 import Stage from "./game/Stage";
 import ToolsPanel from "./game/ToolsPanel";
+import { preloadAssets } from "./game/preload";
 import { useGame } from "./game/useGame";
 
 type Dragging = "pet" | "chair" | "flowers" | "garbage" | null;
@@ -24,6 +25,38 @@ const ARROWS: Record<string, Arrow> = {
 };
 
 export default function EvacuationKiosk() {
+  const [progress, setProgress] = useState(0);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    preloadAssets((done, total) => !cancelled && setProgress(done / total)).then(
+      () => !cancelled && setReady(true),
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  if (!ready) return <Loading progress={progress} />;
+  return <Game />;
+}
+
+function Loading({ progress }: { progress: number }) {
+  return (
+    <Stage>
+      <div className="absolute inset-0 flex flex-col items-center justify-center gap-6 text-white">
+        <p className="text-5xl font-light">Prepare &amp; Evacuate</p>
+        <div className="h-2 w-96 overflow-hidden rounded-full bg-white/20">
+          <div className="h-full bg-sky-300 transition-[width]" style={{ width: `${Math.round(progress * 100)}%` }} />
+        </div>
+        <p className="text-xl text-white/70">Loading…</p>
+      </div>
+    </Stage>
+  );
+}
+
+function Game() {
   const game = useGame();
   const [dragging, setDragging] = useState<Dragging>(null);
   const { step, view } = game;
