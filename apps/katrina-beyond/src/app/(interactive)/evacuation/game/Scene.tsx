@@ -22,7 +22,31 @@ const ARROWS: Record<Arrow, LayerKey> = {
   tree: "prep/tree-arrows.png",
 };
 
-function Layer({ k, show = true, pulse, z }: { k: LayerKey; show?: boolean; pulse?: boolean; z?: number }) {
+// Per-arrow nudge vector (stage px) toward the arrow's tip, applied via CSS vars.
+const MOTION: Record<Arrow, [number, number]> = {
+  pet: [-9, 0],
+  chair: [9, 0],
+  flowers: [9, 0],
+  garbage: [9, 0],
+  shutters: [0, 9],
+  leaves: [0, 9],
+  drain: [0, 9],
+  tree: [-7, -7],
+};
+
+function Layer({
+  k,
+  show = true,
+  pulse,
+  z,
+  motion,
+}: {
+  k: LayerKey;
+  show?: boolean;
+  pulse?: boolean;
+  z?: number;
+  motion?: [number, number];
+}) {
   const r = LAYERS[k];
   return (
     // eslint-disable-next-line @next/next/no-img-element
@@ -41,7 +65,10 @@ function Layer({ k, show = true, pulse, z }: { k: LayerKey; show?: boolean; puls
         pointerEvents: "none",
         opacity: show ? 1 : 0,
         transition: "opacity 300ms",
-        animation: pulse ? "evac-pulse 1.1s ease-in-out infinite" : undefined,
+        animation: pulse ? "evac-pulse 1s ease-in-out infinite" : undefined,
+        ...(motion
+          ? ({ "--evac-dx": `${motion[0]}px`, "--evac-dy": `${motion[1]}px` } as React.CSSProperties)
+          : null),
       }}
     />
   );
@@ -56,7 +83,7 @@ export default function Scene({ flags, dragging = null, arrow = null, children }
 
   return (
     <div className="absolute inset-0" style={{ pointerEvents: "none" }}>
-      <style>{`@keyframes evac-pulse{0%,100%{opacity:1;transform:translateY(0)}50%{opacity:.55;transform:translateY(7px)}}`}</style>
+      <style>{`@keyframes evac-pulse{0%,100%{opacity:1;transform:translate(0,0)}50%{opacity:.55;transform:translate(var(--evac-dx,0px),var(--evac-dy,0px))}}`}</style>
       <Layer k="scene/bg.png" />
       <Layer k="scene/house.png" />
       {/* Gray placement silhouettes on the floor, visible until the item lands (real inside layers cover them). */}
@@ -87,7 +114,7 @@ export default function Scene({ flags, dragging = null, arrow = null, children }
       <Layer k="prep/leaves.png" show={!flags.leavesCleared} />
       <Layer k="prep/bin-shadow.png" show={flags.binInPlace} />
       <Layer k="prep/bin-in-place.png" show={flags.binInPlace} />
-      {arrow && <Layer key={arrow} k={ARROWS[arrow]} pulse z={20} />}
+      {arrow && <Layer key={arrow} k={ARROWS[arrow]} pulse z={20} motion={MOTION[arrow]} />}
       <div className="absolute inset-0" style={{ zIndex: 10, pointerEvents: "auto" }}>
         {children}
       </div>
