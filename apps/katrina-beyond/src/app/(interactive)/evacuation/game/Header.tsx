@@ -12,9 +12,8 @@ export default function Header() {
           height: 50,
           textAlign: "center",
           color: "#fff",
-          fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif",
           fontWeight: 300,
-          fontSize: 38,
+          fontSize: 44,
           lineHeight: "50px",
         }}
       >

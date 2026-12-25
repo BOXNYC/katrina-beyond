@@ -6,8 +6,6 @@ const TOOLS: { id: ToolId; label: string; icon: string }[] = [
   { id: "lasso", label: "Lasso Tool", icon: "icon-lasso.png" },
 ];
 
-const FONT = "'Helvetica Neue', Helvetica, Arial, sans-serif";
-
 export default function ToolsPanel({ tool }: { tool: ToolId }) {
   return (
     <div
@@ -21,11 +19,10 @@ export default function ToolsPanel({ tool }: { tool: ToolId }) {
         borderRadius: 18,
         border: "1.5px solid rgba(255,255,255,.25)",
         background: "rgba(20,36,56,.7)",
-        fontFamily: FONT,
         color: "#fff",
       }}
     >
-      <div style={{ position: "absolute", left: 18, top: 14, fontWeight: 700, fontSize: 18, lineHeight: "24px" }}>
+      <div style={{ position: "absolute", left: 18, top: 14, fontWeight: 600, fontSize: 19, lineHeight: "24px" }}>
         ⌄ Tools
       </div>
       <div style={{ position: "absolute", left: 18, top: 62, display: "flex", gap: 7 }}>
@@ -50,7 +47,7 @@ export default function ToolsPanel({ tool }: { tool: ToolId }) {
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={`${ART}/ui/${t.icon}`} alt="" draggable={false} style={{ width: 50, height: 50, objectFit: "contain" }} />
-              <div style={{ marginTop: 10, width: 60, textAlign: "center", fontWeight: 700, fontSize: 16, lineHeight: "20px" }}>
+              <div style={{ marginTop: 10, width: 60, textAlign: "center", fontWeight: 600, fontSize: 20, lineHeight: "20px" }}>
                 {t.label}
               </div>
             </div>
@@ -64,8 +61,8 @@ export default function ToolsPanel({ tool }: { tool: ToolId }) {
           right: 14,
           top: 240,
           textAlign: "center",
-          fontWeight: 700,
-          fontSize: 21,
+          fontWeight: 600,
+          fontSize: 22,
           lineHeight: "28px",
         }}
       >

@@ -34,14 +34,14 @@ export default function AlertPanel({ lines, rightImage }: { lines: PanelLine[]; 
       />
       <div
         className="absolute flex flex-col items-center justify-center text-center text-white"
-        style={{ left: 330, width: 1170, top: 0, bottom: 0, fontSize: 20, lineHeight: "24px" }}
+        style={{ left: 330, width: 1170, top: 0, bottom: 0, fontSize: 23, lineHeight: "28px" }}
       >
         {lines.map((l, i) => (
           <p
             key={i}
             className="m-0"
             style={{
-              fontWeight: l.bold || i === 0 ? 700 : 600,
+              fontWeight: l.bold || i === 0 ? 600 : 400,
               marginTop: l.gap ? 24 : 0,
               whiteSpace: "nowrap",
             }}

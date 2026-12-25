@@ -46,7 +46,7 @@ function Loading({ progress }: { progress: number }) {
   return (
     <Stage>
       <div className="absolute inset-0 flex flex-col items-center justify-center gap-6 text-white">
-        <p className="text-5xl font-light">Prepare &amp; Evacuate</p>
+        <p className="font-light" style={{ fontSize: 44 }}>Prepare &amp; Evacuate</p>
         <div className="h-2 w-96 overflow-hidden rounded-full bg-white/20">
           <div className="h-full bg-sky-300 transition-[width]" style={{ width: `${Math.round(progress * 100)}%` }} />
         </div>

@@ -18,9 +18,9 @@ export default function PanelCopy({ lines, visible = lines.length }: { lines: Pa
           key={i}
           style={{
             marginTop: line.gap ? 22 : 0,
-            fontSize: line.bold ? 27 : 22,
+            fontSize: line.bold ? 29 : 24,
             lineHeight: line.bold ? "54px" : "40px",
-            fontWeight: line.bold ? 700 : 500,
+            fontWeight: line.bold ? 600 : 400,
             opacity: shown && i < visible ? 1 : 0,
             transition: "opacity 500ms ease",
           }}

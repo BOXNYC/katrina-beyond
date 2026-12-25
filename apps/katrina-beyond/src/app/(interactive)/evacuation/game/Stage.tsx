@@ -4,6 +4,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { StageContext, type StageApi } from "./stageContext";
 import { STAGE } from "./types";
 
+/** Video typeface is a light/regular humanist sans (Myriad-like); Gill Sans is the closest face on kiosk Macs. */
+export const STAGE_FONT = '"Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", "Segoe UI", sans-serif';
+
 export default function Stage({ children }: { children?: React.ReactNode }) {
   const outerRef = useRef<HTMLDivElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
@@ -47,6 +50,8 @@ export default function Stage({ children }: { children?: React.ReactNode }) {
             height: STAGE.h,
             overflow: "hidden",
             background: "#0f1c2b",
+            fontFamily: STAGE_FONT,
+            fontWeight: 400,
             transform: `scale(${scale})`,
             transformOrigin: "center center",
             touchAction: "none",
