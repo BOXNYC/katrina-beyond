@@ -9,7 +9,10 @@ import SceneInteraction from "./game/SceneInteraction";
 import Stage from "./game/Stage";
 import ToolsPanel from "./game/ToolsPanel";
 import { preloadAssets } from "./game/preload";
+import { IDLE_COUNTDOWN_MS, IDLE_PROMPT_MS } from "./game/gameData";
 import { useGame } from "./game/useGame";
+import AreYouStillThere from "../AreYouStillThere";
+import { useIdlePrompt } from "../useIdlePrompt";
 
 type Dragging = "pet" | "chair" | "flowers" | "garbage" | null;
 type Arrow = NonNullable<React.ComponentProps<typeof Scene>["arrow"]>;
@@ -67,6 +70,15 @@ function Game({ started, onBegin, onExit }: { started: boolean; onBegin: () => v
   const game = useGame(onExit, started);
   const [dragging, setDragging] = useState<Dragging>(null);
   const { step, view } = game;
+  const idle = useIdlePrompt({
+    active: started && game.phase === "play",
+    timeoutMs: IDLE_PROMPT_MS,
+    countdownMs: IDLE_COUNTDOWN_MS,
+    onReset: () => {
+      game.reset();
+      onExit();
+    },
+  });
   const rowId = step.kind === "scene" ? step.rowId : null;
 
   return (
@@ -101,6 +113,9 @@ function Game({ started, onBegin, onExit }: { started: boolean; onBegin: () => v
         />
         ) : (
           <BeginPanel onBegin={onBegin} />
+        )}
+        {idle.prompting && (
+          <AreYouStillThere secondsLeft={idle.secondsLeft} onStay={idle.stay} title="Still here?" />
         )}
     </div>
   );

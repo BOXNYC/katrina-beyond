@@ -2,7 +2,9 @@ import { ART } from "./types";
 import type { Cluster, PackStep, PanelLine, SceneStep, Section, Step } from "./types";
 
 export const SETTLE_MS = 700;
-export const IDLE_RESET_MS = 60_000;
+/** Quiet time before "Still here?" appears, then how long it waits before starting over. */
+export const IDLE_PROMPT_MS = 90_000;
+export const IDLE_COUNTDOWN_MS = 20_000;
 export const DRIVE_MS = 4000;
 
 const SIZES: Record<string, [number, number]> = {

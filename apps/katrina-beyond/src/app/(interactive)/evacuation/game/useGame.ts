@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useReducer, useRef } from "react";
-import { IDLE_RESET_MS, SECTIONS, SETTLE_MS } from "./gameData";
+import { SECTIONS, SETTLE_MS } from "./gameData";
 import { gameReducer, initialState, toView } from "./gameReducer";
 import type { Phase } from "./gameReducer";
 import type { GameView, Section, Step } from "./types";
@@ -22,7 +22,7 @@ export type Game = {
   reset(): void;
 };
 
-/** `onReset` fires when the hook itself resets (farewell end, idle timeout), not on manual `reset()`. */
+/** `onReset` fires when the hook itself resets (farewell end), not on manual `reset()`. Inactivity is handled by the kiosk (useIdlePrompt). */
 /** While `active` is false the game sits on its first step and runs no timers (the BEGIN screen). */
 export function useGame(onReset?: () => void, active = true): Game {
   const onResetRef = useRef(onReset);
@@ -30,7 +30,7 @@ export function useGame(onReset?: () => void, active = true): Game {
     onResetRef.current = onReset;
   });
   const [state, dispatch] = useReducer(gameReducer, initialState);
-  const { sectionIndex, stepIndex, phase, settling, revealed, lastInputAt } = state;
+  const { sectionIndex, stepIndex, phase, settling, revealed } = state;
   const section = SECTIONS[sectionIndex];
   const step = section.steps[stepIndex];
 
@@ -62,15 +62,6 @@ export function useGame(onReset?: () => void, active = true): Game {
     const t = setTimeout(() => dispatch({ type: "ADVANCE" }), SETTLE_MS);
     return () => clearTimeout(t);
   }, [settling]);
-
-  useEffect(() => {
-    if (!active || phase !== "play") return;
-    const t = setTimeout(() => {
-      dispatch({ type: "RESET", at: Date.now() });
-      onResetRef.current?.();
-    }, IDLE_RESET_MS);
-    return () => clearTimeout(t);
-  }, [active, phase, lastInputAt, sectionIndex, stepIndex]);
 
   const completePack = useCallback(() => dispatch({ type: "COMPLETE_PACK" }), []);
   const completeScene = useCallback(() => dispatch({ type: "COMPLETE_SCENE" }), []);
