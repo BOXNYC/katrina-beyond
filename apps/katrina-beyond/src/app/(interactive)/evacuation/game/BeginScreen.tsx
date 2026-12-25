@@ -23,6 +23,7 @@ export default function BeginScreen({ onBegin }: { onBegin: () => void }) {
           background: "rgba(24,38,56,.9)",
           border: "1.5px solid rgba(160,190,220,.35)",
           boxSizing: "border-box",
+          zIndex: 30,
         }}
       >
         <button
