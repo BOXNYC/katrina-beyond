@@ -59,6 +59,11 @@ export default function Scene({ flags, dragging = null, arrow = null, children }
       <style>{`@keyframes evac-pulse{0%,100%{opacity:1;transform:translateY(0)}50%{opacity:.55;transform:translateY(7px)}}`}</style>
       <Layer k="scene/bg.png" />
       <Layer k="scene/house.png" />
+      {/* Gray placement silhouettes on the floor, visible until the item lands (real inside layers cover them). */}
+      <Layer k="prep/flowers-target.png" show={!flags.flowersInside} />
+      <Layer k="prep/chair-target.png" show={!flags.chairInside} />
+      <Layer k="prep/boston-target.png" show={!flags.petInside} />
+      <Layer k="prep/bin-target.png" show={!flags.binInPlace} />
       <Layer k="prep/garbage-shadow.png" show={garbageOn} />
       <Layer k="prep/garbage-can.png" show={garbageOn} />
       <Layer k="prep/flowers-outside.png" show={flowersOut} />
