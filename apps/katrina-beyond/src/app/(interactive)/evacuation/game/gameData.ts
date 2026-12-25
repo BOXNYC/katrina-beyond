@@ -245,7 +245,7 @@ export const SECTIONS: Section[] = [
         L("Tap on each window to", true),
         L("safely close shutters"),
       ]),
-      scene("leaves", "lasso", "lasso", `${ART}/misc/leaf.png`, [
+      scene("leaves", "lasso", "lasso", `${ART}/prep/leaves-panel.png`, [
         B("Clogged leaders and gutters cause"),
         B("major interior flooding"),
         L("Draw lasso around leaves on roof", true),
