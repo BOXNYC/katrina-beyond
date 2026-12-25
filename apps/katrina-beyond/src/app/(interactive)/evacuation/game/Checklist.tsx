@@ -54,7 +54,7 @@ export default function Checklist({
             >
               <Mark state={state} />
             </span>
-            <span style={{ marginLeft: 20, fontSize: 21, lineHeight: 1, color: "#e4eaf2" }}>{row.label}</span>
+            <span style={{ marginLeft: 20, fontSize: 24, fontWeight: 400, lineHeight: 1, color: "#e4eaf2" }}>{row.label}</span>
           </li>
         );
       })}
