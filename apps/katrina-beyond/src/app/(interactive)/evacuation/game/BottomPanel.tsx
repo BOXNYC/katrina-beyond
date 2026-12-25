@@ -28,13 +28,15 @@ const CLUSTER_CENTER: Pt = { x: MID_X, y: 152 };
 type Graphic = { src: string; left: number; top: number; width: number };
 
 const RINGS = {
-  bin: { x: 417, y: 149 },
-  backpack: { x: 411, y: 150 },
-  car: { x: 411, y: 155 },
-  pet: { x: 222, y: 150 },
+  bin: { x: 417.5, y: 149.5 },
+  backpack: { x: 410.5, y: 153.5 },
+  car: { x: 411.5, y: 153.5 },
+  pet: { x: 223.5, y: 153.5 },
 } as const;
 
-const ARROW_X = { bin: 600, backpack: 573, car: 558, pet: 573 } as const;
+// Arrow centre at rest (rightmost point of its nudge), measured from the video.
+const ARROW_X = { bin: 575, backpack: 575, car: 575, pet: 575 } as const;
+const ARROW_Y = { bin: 145.5, backpack: 153.5, car: 153.5, pet: 153.5 } as const;
 
 export default function BottomPanel({
   section,
@@ -158,7 +160,7 @@ export default function BottomPanel({
 
       {playing && step.kind === "message" && step.arrow && ring && ringKey && (
         <>
-          <PanelArrow x={ARROW_X[ringKey]} y={COPY_Y} />
+          <PanelArrow x={ARROW_X[ringKey]} y={ARROW_Y[ringKey]} />
           <div
             className="absolute text-center whitespace-nowrap"
             style={{ left: MID_X - 350, width: 700, top: COPY_Y - 20, fontSize: 22, lineHeight: "40px", color: "#f3f6fa" }}
