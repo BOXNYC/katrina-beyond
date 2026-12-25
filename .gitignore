@@ -8,3 +8,6 @@ Pods
 .DS_Store
 *.tsbuildinfo
 *.log
+
+# Claude Code agent worktrees
+.claude/worktrees/
