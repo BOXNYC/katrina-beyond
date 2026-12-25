@@ -1,27 +1,29 @@
 "use client";
 
-export default function TargetRing({ x, y, size = 90 }: { x: number; y: number; size?: number }) {
-  // Viewbox leaves room for the stroke and the pulse so the ring is never clipped.
-  const box = size * 1.5;
-  const r = size / 2 - 4;
+/** Drop-target ring, exported from the PSD ("bin open set" > "target") with its light edge strokes. */
+const IMG = { src: "/evacuation/kit/ring.png", px: 222 };
+const VISIBLE = 88; // ring diameter on the 1920 stage at size === VISIBLE
+
+export default function TargetRing({ x, y, size = VISIBLE }: { x: number; y: number; size?: number }) {
+  const w = (IMG.px / 2) * (size / VISIBLE);
   return (
     <>
-      <style>{`@keyframes ring-pulse{0%,100%{transform:scale(1);opacity:.95}50%{transform:scale(1.08);opacity:.65}}`}</style>
-      <svg
-        viewBox={`0 0 ${box} ${box}`}
-        className="pointer-events-none absolute overflow-visible"
+      <style>{`@keyframes ring-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.8}}`}</style>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={IMG.src}
+        alt=""
+        draggable={false}
+        className="pointer-events-none absolute"
         style={{
-          left: x - box / 2,
-          top: y - box / 2,
-          width: box,
-          height: box,
+          left: x - w / 2,
+          top: y - w / 2,
+          width: w,
+          height: w,
           zIndex: 60,
           animation: "ring-pulse 1.4s ease-in-out infinite",
         }}
-      >
-        <circle cx={box / 2} cy={box / 2} r={r} fill="rgba(95,191,95,.08)" stroke="#2f7a38" strokeWidth="9" />
-        <circle cx={box / 2} cy={box / 2} r={r} fill="none" stroke="#6fcf6f" strokeWidth="6" />
-      </svg>
+      />
     </>
   );
 }

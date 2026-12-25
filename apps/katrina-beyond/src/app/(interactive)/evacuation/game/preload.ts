@@ -10,6 +10,8 @@ const FIXED = [
   "ui/alert-phone.png",
   "kit/bin-open.png",
   "kit/bin-closed.png",
+  "kit/ring.png",
+  "kit/panel-arrow.png",
   "backpack/olive-tan-tactical-backpack-product-photo.png",
   "car/car-open-trunk.png",
   ...MOTION.map((n) => `car/motion-${n}.png`),
