@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import BeginScreen from "./game/BeginScreen";
 import BottomPanel from "./game/BottomPanel";
 import Header from "./game/Header";
 import Scene from "./game/Scene";
@@ -27,6 +28,8 @@ const ARROWS: Record<string, Arrow> = {
 export default function EvacuationKiosk() {
   const [progress, setProgress] = useState(0);
   const [ready, setReady] = useState(false);
+  const [started, setStarted] = useState(false);
+  const [round, setRound] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -39,7 +42,17 @@ export default function EvacuationKiosk() {
   }, []);
 
   if (!ready) return <Loading progress={progress} />;
-  return <Game />;
+  if (!started) {
+    return (
+      <BeginScreen
+        onBegin={() => {
+          setRound((r) => r + 1);
+          setStarted(true);
+        }}
+      />
+    );
+  }
+  return <Game key={round} onExit={() => setStarted(false)} />;
 }
 
 function Loading({ progress }: { progress: number }) {
@@ -56,8 +69,8 @@ function Loading({ progress }: { progress: number }) {
   );
 }
 
-function Game() {
-  const game = useGame();
+function Game({ onExit }: { onExit: () => void }) {
+  const game = useGame(onExit);
   const [dragging, setDragging] = useState<Dragging>(null);
   const { step, view } = game;
   const rowId = step.kind === "scene" ? step.rowId : null;

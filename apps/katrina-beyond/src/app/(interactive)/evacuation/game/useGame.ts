@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useReducer } from "react";
+import { useCallback, useEffect, useReducer, useRef } from "react";
 import { IDLE_RESET_MS, SECTIONS, SETTLE_MS } from "./gameData";
 import { gameReducer, initialState, toView } from "./gameReducer";
 import type { Phase } from "./gameReducer";
@@ -22,7 +22,12 @@ export type Game = {
   reset(): void;
 };
 
-export function useGame(): Game {
+/** `onReset` fires when the hook itself resets (farewell end, idle timeout), not on manual `reset()`. */
+export function useGame(onReset?: () => void): Game {
+  const onResetRef = useRef(onReset);
+  useEffect(() => {
+    onResetRef.current = onReset;
+  });
   const [state, dispatch] = useReducer(gameReducer, initialState);
   const { sectionIndex, stepIndex, phase, settling, revealed, lastInputAt } = state;
   const section = SECTIONS[sectionIndex];
@@ -30,7 +35,12 @@ export function useGame(): Game {
 
   useEffect(() => {
     if (phase === "driving" || (step.kind !== "message" && step.kind !== "alert")) return;
-    const t = setTimeout(() => dispatch({ type: phase === "farewell" ? "RESET" : "STEP_TIMEOUT" }), step.holdMs);
+    const t = setTimeout(() => {
+      if (phase === "farewell") {
+        dispatch({ type: "RESET", at: Date.now() });
+        onResetRef.current?.();
+      } else dispatch({ type: "STEP_TIMEOUT" });
+    }, step.holdMs);
     return () => clearTimeout(t);
   }, [phase, step]);
 
@@ -54,7 +64,10 @@ export function useGame(): Game {
 
   useEffect(() => {
     if (phase !== "play") return;
-    const t = setTimeout(() => dispatch({ type: "RESET", at: Date.now() }), IDLE_RESET_MS);
+    const t = setTimeout(() => {
+      dispatch({ type: "RESET", at: Date.now() });
+      onResetRef.current?.();
+    }, IDLE_RESET_MS);
     return () => clearTimeout(t);
   }, [phase, lastInputAt, sectionIndex, stepIndex]);
 
