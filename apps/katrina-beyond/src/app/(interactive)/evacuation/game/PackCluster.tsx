@@ -101,9 +101,9 @@ export default function PackCluster({ cluster, caption, center, target, boldCapt
           width: 800,
           top: boldCaption ? 250 : 249,
           color: "#f3f6fa",
-          fontSize: boldCaption ? 25 : 22,
+          fontSize: boldCaption ? 29 : 25,
           lineHeight: boldCaption ? "34px" : "30px",
-          fontWeight: boldCaption ? 700 : 500,
+          fontWeight: boldCaption ? 600 : 400,
           opacity: shown && !accepted ? 1 : 0,
           transition: "opacity 400ms ease",
         }}

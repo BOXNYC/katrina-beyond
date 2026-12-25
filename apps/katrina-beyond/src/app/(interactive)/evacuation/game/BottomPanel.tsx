@@ -100,7 +100,7 @@ export default function BottomPanel({
 
       {phase === "farewell" && step.kind === "message" && (
         <div className="absolute inset-0 flex items-center justify-center">
-          <div className="text-center" style={{ color: "#f3f6fa", fontSize: 22, fontWeight: 700 }}>
+          <div className="text-center" style={{ color: "#f3f6fa", fontSize: 25, fontWeight: 600 }}>
             {step.lines.map((line, i) => (
               <div key={i}>{line.text}</div>
             ))}
@@ -142,10 +142,10 @@ export default function BottomPanel({
             left: MID_X - 450,
             width: 900,
             top: 12,
-            fontSize: 26,
+            fontSize: 27,
+            fontWeight: 400,
             lineHeight: "34px",
             color: "#e9eef5",
-            letterSpacing: "-0.01em",
             textUnderlineOffset: 3,
             textDecorationThickness: 1,
           }}
@@ -161,7 +161,7 @@ export default function BottomPanel({
           <PanelArrow x={ARROW_X[ringKey]} y={COPY_Y} />
           <div
             className="absolute text-center whitespace-nowrap"
-            style={{ left: MID_X - 350, width: 700, top: COPY_Y - 20, fontSize: 22, lineHeight: "40px", color: "#f3f6fa" }}
+            style={{ left: MID_X - 350, width: 700, top: COPY_Y - 20, fontSize: 25, fontWeight: 400, lineHeight: "40px", color: "#f3f6fa" }}
           >
             {step.lines.map((line, i) => (
               <div key={i}>{line.text}</div>
