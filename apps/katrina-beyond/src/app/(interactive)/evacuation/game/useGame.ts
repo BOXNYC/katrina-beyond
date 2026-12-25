@@ -23,7 +23,8 @@ export type Game = {
 };
 
 /** `onReset` fires when the hook itself resets (farewell end, idle timeout), not on manual `reset()`. */
-export function useGame(onReset?: () => void): Game {
+/** While `active` is false the game sits on its first step and runs no timers (the BEGIN screen). */
+export function useGame(onReset?: () => void, active = true): Game {
   const onResetRef = useRef(onReset);
   useEffect(() => {
     onResetRef.current = onReset;
@@ -34,7 +35,7 @@ export function useGame(onReset?: () => void): Game {
   const step = section.steps[stepIndex];
 
   useEffect(() => {
-    if (phase === "driving" || (step.kind !== "message" && step.kind !== "alert")) return;
+    if (!active || phase === "driving" || (step.kind !== "message" && step.kind !== "alert")) return;
     const t = setTimeout(() => {
       if (phase === "farewell") {
         dispatch({ type: "RESET", at: Date.now() });
@@ -42,19 +43,19 @@ export function useGame(onReset?: () => void): Game {
       } else dispatch({ type: "STEP_TIMEOUT" });
     }, step.holdMs);
     return () => clearTimeout(t);
-  }, [phase, step]);
+  }, [active, phase, step]);
 
   useEffect(() => {
-    if (phase !== "play" || step.kind !== "message" || !step.stagger || revealed >= step.lines.length) return;
+    if (!active || phase !== "play" || step.kind !== "message" || !step.stagger || revealed >= step.lines.length) return;
     const t = setTimeout(() => dispatch({ type: "REVEAL" }), step.stagger);
     return () => clearTimeout(t);
-  }, [phase, step, revealed]);
+  }, [active, phase, step, revealed]);
 
   useEffect(() => {
-    if (phase !== "play" || step.kind !== "scene" || step.action !== "none") return;
+    if (!active || phase !== "play" || step.kind !== "scene" || step.action !== "none") return;
     const t = setTimeout(() => dispatch({ type: "COMPLETE_SCENE" }), step.autoCompleteMs ?? 5000);
     return () => clearTimeout(t);
-  }, [phase, step]);
+  }, [active, phase, step]);
 
   useEffect(() => {
     if (!settling) return;
@@ -63,13 +64,13 @@ export function useGame(onReset?: () => void): Game {
   }, [settling]);
 
   useEffect(() => {
-    if (phase !== "play") return;
+    if (!active || phase !== "play") return;
     const t = setTimeout(() => {
       dispatch({ type: "RESET", at: Date.now() });
       onResetRef.current?.();
     }, IDLE_RESET_MS);
     return () => clearTimeout(t);
-  }, [phase, lastInputAt, sectionIndex, stepIndex]);
+  }, [active, phase, lastInputAt, sectionIndex, stepIndex]);
 
   const completePack = useCallback(() => dispatch({ type: "COMPLETE_PACK" }), []);
   const completeScene = useCallback(() => dispatch({ type: "COMPLETE_SCENE" }), []);

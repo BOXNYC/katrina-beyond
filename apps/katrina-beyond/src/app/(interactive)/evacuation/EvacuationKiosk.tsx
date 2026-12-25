@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import BeginScreen from "./game/BeginScreen";
+import BeginPanel from "./game/BeginScreen";
 import BottomPanel from "./game/BottomPanel";
 import Header from "./game/Header";
 import Scene from "./game/Scene";
@@ -29,7 +29,6 @@ export default function EvacuationKiosk() {
   const [progress, setProgress] = useState(0);
   const [ready, setReady] = useState(false);
   const [started, setStarted] = useState(false);
-  const [round, setRound] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -41,43 +40,37 @@ export default function EvacuationKiosk() {
     };
   }, []);
 
-  if (!ready) return <Loading progress={progress} />;
-  if (!started) {
-    return (
-      <BeginScreen
-        onBegin={() => {
-          setRound((r) => r + 1);
-          setStarted(true);
-        }}
-      />
-    );
-  }
-  return <Game key={round} onExit={() => setStarted(false)} />;
-}
-
-function Loading({ progress }: { progress: number }) {
   return (
     <Stage>
-      <div className="absolute inset-0 flex flex-col items-center justify-center gap-6 text-white">
-        <p className="font-light" style={{ fontSize: 44 }}>Prepare &amp; Evacuate</p>
-        <div className="h-2 w-96 overflow-hidden rounded-full bg-white/20">
-          <div className="h-full bg-sky-300 transition-[width]" style={{ width: `${Math.round(progress * 100)}%` }} />
-        </div>
-        <p className="text-xl text-white/70">Loading…</p>
-      </div>
+      {ready ? (
+        <Game started={started} onBegin={() => setStarted(true)} onExit={() => setStarted(false)} />
+      ) : (
+        <Loading progress={progress} />
+      )}
     </Stage>
   );
 }
 
-function Game({ onExit }: { onExit: () => void }) {
-  const game = useGame(onExit);
+function Loading({ progress }: { progress: number }) {
+  return (
+    <div className="absolute inset-0 flex flex-col items-center justify-center gap-6 text-white">
+      <p className="font-light" style={{ fontSize: 44 }}>Prepare &amp; Evacuate</p>
+      <div className="h-2 w-96 overflow-hidden rounded-full bg-white/20">
+        <div className="h-full bg-sky-300 transition-[width]" style={{ width: `${Math.round(progress * 100)}%` }} />
+      </div>
+      <p className="text-xl text-white/70">Loading…</p>
+    </div>
+  );
+}
+
+function Game({ started, onBegin, onExit }: { started: boolean; onBegin: () => void; onExit: () => void }) {
+  const game = useGame(onExit, started);
   const [dragging, setDragging] = useState<Dragging>(null);
   const { step, view } = game;
   const rowId = step.kind === "scene" ? step.rowId : null;
 
   return (
-    <div onPointerDownCapture={game.poke}>
-      <Stage>
+    <div style={{ display: "contents" }} onPointerDownCapture={game.poke}>
         <Scene
           flags={view.scene}
           dragging={dragging}
@@ -95,6 +88,7 @@ function Game({ onExit }: { onExit: () => void }) {
         </Scene>
         <Header />
         <ToolsPanel tool={view.tool} />
+        {started ? (
         <BottomPanel
           section={game.section}
           step={step}
@@ -105,7 +99,9 @@ function Game({ onExit }: { onExit: () => void }) {
           onDriveDone={game.driveDone}
           onPoke={game.poke}
         />
-      </Stage>
+        ) : (
+          <BeginPanel onBegin={onBegin} />
+        )}
     </div>
   );
 }
