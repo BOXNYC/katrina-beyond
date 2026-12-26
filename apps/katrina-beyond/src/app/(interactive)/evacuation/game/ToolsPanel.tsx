@@ -1,9 +1,9 @@
 import { ART, TOOLS_BOX, TOOL_HINTS, type ToolId } from "./types";
 
-const TOOLS: { id: ToolId; label: string; icon: string }[] = [
-  { id: "tap", label: "Tap Tool", icon: "icon-tap.png" },
-  { id: "drag", label: "Drag & Drop", icon: "icon-drag.png" },
-  { id: "lasso", label: "Lasso Tool", icon: "icon-lasso.png" },
+const TOOLS: { id: ToolId; label: string[]; icon: string }[] = [
+  { id: "tap", label: ["Tap", "Tool"], icon: "icon-tap.png" },
+  { id: "drag", label: ["Drag &", "Drop"], icon: "icon-drag.png" },
+  { id: "lasso", label: ["Lasso", "Tool"], icon: "icon-lasso.png" },
 ];
 
 export default function ToolsPanel({ tool }: { tool: ToolId }) {
@@ -47,8 +47,10 @@ export default function ToolsPanel({ tool }: { tool: ToolId }) {
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={`${ART}/ui/${t.icon}`} alt="" draggable={false} style={{ width: 50, height: 50, objectFit: "contain" }} />
-              <div style={{ marginTop: 10, width: 60, textAlign: "center", fontWeight: 600, fontSize: 20, lineHeight: "20px" }}>
-                {t.label}
+              <div style={{ marginTop: 10, width: "100%", textAlign: "center", whiteSpace: "nowrap", fontWeight: 600, fontSize: 20, lineHeight: "20px" }}>
+                {t.label.map((line) => (
+                  <div key={line}>{line}</div>
+                ))}
               </div>
             </div>
           );
