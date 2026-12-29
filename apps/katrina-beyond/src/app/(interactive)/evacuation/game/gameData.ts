@@ -27,21 +27,21 @@ const SIZES: Record<string, [number, number]> = {
   "backpack/toothbrush.png": [538, 129],
   "backpack/toothpaste.png": [367, 141],
   "backpack/tuna.png": [367, 280],
-  "vehicle/clustered-a-cell-batteries.png": [1536, 1024],
+  "vehicle/clustered-a-cell-batteries.png": [781, 931],
   "vehicle/dry-bag.png": [481, 394],
   "vehicle/mylar-sleeping-bag.png": [423, 408],
   "vehicle/poncho.png": [320, 418],
-  "vehicle/portable-single-burner-gas-stove-cutout.png": [1774, 887],
-  "vehicle/shovel.png": [600, 600],
+  "vehicle/portable-single-burner-gas-stove-cutout.png": [1675, 834],
+  "vehicle/shovel.png": [524, 424],
   "vehicle/tarp.png": [572, 348],
   "vehicle/trauma-kit.png": [487, 429],
-  "misc/battery.png": [1500, 1500],
-  "misc/bold-cartoon-dslr-camera.png": [1500, 1500],
+  "misc/battery.png": [1349, 966],
+  "misc/bold-cartoon-dslr-camera.png": [1255, 863],
   "misc/boston-terrier-with-red-collar.png": [1472, 1068],
   "misc/living-room.png": [674, 449],
-  "misc/rugged-warm-glow-led-lantern.png": [1200, 1200],
+  "misc/rugged-warm-glow-led-lantern.png": [533, 975],
   "misc/sunlit-southern-cottage-with-spanish-moss.png": [1536, 1024],
-  "misc/white-usb-c-charger-and-cable-set.png": [1536, 1024],
+  "misc/white-usb-c-charger-and-cable-set.png": [1340, 786],
 };
 
 const MAX_W = 320;
@@ -72,10 +72,34 @@ function cluster(items: Item[], maxH = MAX_H): Cluster {
   return { w: Math.round(x), h: Math.round(h), images };
 }
 
-const pack = (rowId: string, items: Item[], ...caption: string[]): PackStep => ({
+/**
+ * Cluster laid out from sizes measured in the demo video: [path, rendered height in stage px, gap to the previous item
+ * (negative = overlap)]. Items are centred vertically on the cluster.
+ */
+type Placed = [path: string, h: number, gap?: number];
+
+function layout(items: Placed[]): Cluster {
+  let x = 0;
+  const parts = items.map(([path, h, gap = 0], i) => {
+    const [nw, nh] = SIZES[path];
+    const w = (nw / nh) * h;
+    if (i > 0) x += gap;
+    const part = { path, x, w, h };
+    x += w;
+    return part;
+  });
+  const h = Math.max(...parts.map((p) => p.h));
+  return {
+    w: Math.round(x),
+    h: Math.round(h),
+    images: parts.map((p) => ({ src: `${ART}/${p.path}`, x: p.x, y: (h - p.h) / 2, w: p.w, h: p.h })),
+  };
+}
+
+const pack = (rowId: string, items: Placed[], ...caption: string[]): PackStep => ({
   kind: "pack",
   rowId,
-  cluster: cluster(items),
+  cluster: layout(items),
   caption,
 });
 
@@ -180,25 +204,25 @@ export const SECTIONS: Section[] = [
         B("“Shelter in Place Survival Kit” !"),
       ]),
       message(3500, [L("Drag and drop survival contents into bin")], { arrow: true }),
-      pack(k(1), ["kit/food.png", "kit/water.png"], "Did you know you'll need at least four", "gallons of water per person for four days ?"),
-      pack(k(2), ["kit/opener.png"], "A manual can opener is a must !"),
-      pack(k(3), ["misc/battery.png", "misc/white-usb-c-charger-and-cable-set.png"], "A portable battery backup for small", "devices can be very useful"),
+      pack(k(1), [["kit/food.png", 172], ["kit/water.png", 150, -18]], "Did you know you'll need at least four", "gallons of water per person for four days ?"),
+      pack(k(2), [["kit/opener.png", 150]], "A manual can opener is a must !"),
+      pack(k(3), [["misc/battery.png", 170], ["misc/white-usb-c-charger-and-cable-set.png", 95, -31]], "A portable battery backup for small", "devices can be very useful"),
       pack(
         k(4),
-        ["kit/flashlight.png", ["misc/rugged-warm-glow-led-lantern.png", 1.1], ["kit/batteries.png", 0.7]],
+        [["kit/flashlight.png", 131], ["kit/batteries.png", 95, -80], ["misc/rugged-warm-glow-led-lantern.png", 156, 23]],
         "Flashlight & Portable Lantern are essential",
         "for when power goes out !",
       ),
-      pack(k(5), ["kit/matches-and-lighter.png"], "Always keep a supply of matches,", "and lighters on hand"),
-      pack(k(6), ["kit/first-aid.png", "kit/medication.png"], "Pack a well stocked first aid kit and", "a week's worth of any prescription medication"),
+      pack(k(5), [["kit/matches-and-lighter.png", 145]], "Always keep a supply of matches,", "and lighters on hand"),
+      pack(k(6), [["kit/first-aid.png", 125], ["kit/medication.png", 142, 10]], "Pack a well stocked first aid kit and", "a week's worth of any prescription medication"),
       pack(
         k(7),
-        ["misc/bold-cartoon-dslr-camera.png", ["misc/sunlit-southern-cottage-with-spanish-moss.png", 0.8], ["misc/living-room.png", 0.7]],
+        [["misc/bold-cartoon-dslr-camera.png", 100], ["misc/sunlit-southern-cottage-with-spanish-moss.png", 95, 8], ["misc/living-room.png", 85, -25]],
         "Photograph and document your home",
         "conditions before potential storm damage",
       ),
-      pack(k(8), ["kit/radio.png"], "Always have a radio on hand to recieve", "emergency messaging !"),
-      pack(k(9), ["kit/games-and-books.png"], "Books and games help pass the time", "without using power"),
+      pack(k(8), [["kit/radio.png", 158]], "Always have a radio on hand to recieve", "emergency messaging !"),
+      pack(k(9), [["kit/games-and-books.png", 175]], "Books and games help pass the time", "without using power"),
       message(5500, [
         B("Congratulations!"),
         L("Your Survival Kit is ready"),
@@ -270,7 +294,7 @@ export const SECTIONS: Section[] = [
           L("Always consult a tree specialist", true),
           L("before removal of large tree limbs"),
         ],
-        5000,
+        10000,
       ),
     ],
   },
@@ -297,14 +321,14 @@ export const SECTIONS: Section[] = [
         B("Fill your backpack with only essential needs", true),
       ]),
       message(3500, [L("Drag and drop survival contents into backpack")], { arrow: true }),
-      pack(f(1), ["backpack/money.png"], "Make sure to have emergency", "cash on hand"),
-      pack(f(2), ["backpack/insurance.png", "backpack/license.png"], "Bring a copy of your insurance policy", "and identification"),
-      pack(f(3), ["backpack/clothes.png"], "Pack a clean change of clothes"),
-      pack(f(4), ["backpack/soap.png", "backpack/toothpaste.png", "backpack/toothbrush.png"], "Soap and toothbrush is a good idea"),
-      pack(f(5), ["backpack/tuna.png", "backpack/tuna.png"], "Canned tuna fish is a good choice", "becuase it's small and easy to pack"),
-      pack(f(6), ["kit/flashlight.png", "kit/batteries.png"], "Bring your flashlight and batteries"),
-      pack(f(7), ["backpack/phone.png", "misc/white-usb-c-charger-and-cable-set.png"], "A cell phone and charger are essential", "items to have"),
-      pack(f(8), ["kit/radio.png"], "Bring a hand-crank radio for news", "updates during your evacuation"),
+      pack(f(1), [["backpack/money.png", 152]], "Make sure to have emergency", "cash on hand"),
+      pack(f(2), [["backpack/license.png", 92], ["backpack/insurance.png", 180, 10]], "Bring a copy of your insurance policy", "and identification"),
+      pack(f(3), [["backpack/clothes.png", 167]], "Pack a clean change of clothes"),
+      pack(f(4), [["backpack/soap.png", 90], ["backpack/toothpaste.png", 45, -40], ["backpack/toothbrush.png", 38, -40]], "Soap and toothbrush is a good idea"),
+      pack(f(5), [["backpack/tuna.png", 150], ["backpack/tuna.png", 150, -50]], "Canned tuna fish is a good choice", "becuase it's small and easy to pack"),
+      pack(f(6), [["kit/flashlight.png", 131], ["kit/batteries.png", 95, -80]], "Bring your flashlight and batteries"),
+      pack(f(7), [["backpack/phone.png", 150], ["misc/white-usb-c-charger-and-cable-set.png", 95, -20]], "A cell phone and charger are essential", "items to have"),
+      pack(f(8), [["kit/radio.png", 162]], "Bring a hand-crank radio for news", "updates during your evacuation"),
       message(1200 * 4 + 3500, [B("Your backpack is ready! Just remember..."), ...BULLETS], { stagger: 1200 }),
     ],
   },
@@ -330,26 +354,31 @@ export const SECTIONS: Section[] = [
         L("Check with friends or family if they need help too", true),
       ]),
       message(3500, [L("Drag and drop survival contents into car")], { arrow: true }),
-      pack(c(1), ["kit/food.png", "kit/water.png"], "Pack plenty of water and", "non-perishable food"),
-      pack(c(2), ["backpack/clothes.png"], "Pack a long supply of clothing"),
+      pack(c(1), [["kit/food.png", 172], ["kit/water.png", 150, -18]], "Pack plenty of water and", "non-perishable food"),
+      pack(c(2), [["backpack/clothes.png", 165]], "Pack a long supply of clothing"),
       pack(
         c(3),
-        ["kit/flashlight.png", "misc/rugged-warm-glow-led-lantern.png", "vehicle/clustered-a-cell-batteries.png"],
+        [
+          ["kit/flashlight.png", 131],
+          ["kit/batteries.png", 95, -80],
+          ["misc/rugged-warm-glow-led-lantern.png", 156, 23],
+          ["vehicle/clustered-a-cell-batteries.png", 98, 13],
+        ],
         "Bring flashlight, A & D cell batteries",
         "and lantern light",
       ),
-      pack(c(4), ["vehicle/tarp.png", "vehicle/mylar-sleeping-bag.png"], "Bring a mylar sleeping bag and 4' x 6' tarp"),
-      pack(c(5), ["kit/first-aid.png", "vehicle/trauma-kit.png"], "Bring all medical supplies including", "first aid kit and trauma pads"),
-      pack(c(6), ["vehicle/poncho.png", "vehicle/dry-bag.png"], "Pack ponchos and a large, 20 liter dry bag"),
+      pack(c(4), [["vehicle/tarp.png", 137], ["vehicle/mylar-sleeping-bag.png", 164, 8]], "Bring a mylar sleeping bag and 4' x 6' tarp"),
+      pack(c(5), [["kit/medication.png", 100], ["kit/first-aid.png", 132, -50], ["vehicle/trauma-kit.png", 136, 36]], "Bring all medical supplies including", "first aid kit and trauma pads"),
+      pack(c(6), [["vehicle/poncho.png", 168], ["vehicle/dry-bag.png", 156, 10]], "Pack ponchos and a large, 20 liter dry bag"),
       pack(
         c(7),
-        ["misc/battery.png", "misc/white-usb-c-charger-and-cable-set.png", "kit/radio.png"],
+        [["misc/battery.png", 170], ["misc/white-usb-c-charger-and-cable-set.png", 95, -31], ["kit/radio.png", 162, 18]],
         "Your power bank, crank radio, phone",
         "and charger are all essential items",
       ),
       pack(
         c(8),
-        ["vehicle/portable-single-burner-gas-stove-cutout.png", "vehicle/shovel.png"],
+        [["vehicle/portable-single-burner-gas-stove-cutout.png", 110], ["vehicle/shovel.png", 160, -10]],
         "A camping stove and folding shovel",
         "are good to have too",
       ),
@@ -363,7 +392,7 @@ export const SECTIONS: Section[] = [
     container: "car",
     steps: [
       message(4000, [L("Congratulations! Are you ready to go?"), B("Not so fast!"), L("Never leave pets behind...")]),
-      message(3500, [L("Drag and drop your puppy into car!")], { arrow: true }),
+      message(3500, [L("Put your pup safely in the car")], { arrow: true }),
       {
         kind: "pack",
         rowId: "pet",

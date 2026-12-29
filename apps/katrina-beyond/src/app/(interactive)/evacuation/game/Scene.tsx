@@ -1,4 +1,4 @@
-import { ART, type SceneFlags } from "./types";
+import { ART, STAGE, type SceneFlags } from "./types";
 import { LAYERS, type LayerKey } from "./sceneLayout";
 
 type Item = "pet" | "chair" | "flowers" | "garbage";
@@ -85,6 +85,8 @@ export default function Scene({ flags, dragging = null, arrow = null, children }
     <div className="absolute inset-0" style={{ pointerEvents: "none" }}>
       <style>{`@keyframes evac-pulse{0%,100%{opacity:1;transform:translate(0,0)}50%{opacity:.55;transform:translate(var(--evac-dx,0px),var(--evac-dy,0px))}}`}</style>
       <Layer k="scene/bg.png" />
+      {/* Header rule lives in the scene so the oak tree draws over it. */}
+      <div style={{ position: "absolute", left: 0, top: 75, width: STAGE.w, height: 1.5, background: "#7fa6c8" }} />
       <Layer k="scene/house.png" />
       {/* Gray placement silhouettes on the floor, visible until the item lands (real inside layers cover them). */}
       <Layer k="prep/flowers-target.png" show={!flags.flowersInside} />

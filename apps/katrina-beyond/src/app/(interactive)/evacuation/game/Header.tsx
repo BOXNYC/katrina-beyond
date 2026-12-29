@@ -19,7 +19,6 @@ export default function Header() {
       >
         Prepare &amp; Evacuate
       </div>
-      <div style={{ position: "absolute", left: 0, top: 75, width: STAGE.w, height: 1.5, background: "#7fa6c8" }} />
     </div>
   );
 }

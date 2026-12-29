@@ -23,7 +23,10 @@ type Props = {
 
 const MID_X = 942;
 const COPY_Y = 152;
-const CLUSTER_CENTER: Pt = { x: MID_X, y: 152 };
+/** Centre of the body copy; nudged left of the cluster centre so it reads balanced between the ring and checklist. */
+const TEXT_X = MID_X - 40;
+const CLUSTER_CENTER: Pt = { x: TEXT_X, y: 148 };
+
 
 type Graphic = { src: string; left: number; top: number; width: number };
 
@@ -37,6 +40,9 @@ const RINGS = {
 // Arrow centre at rest (rightmost point of its nudge), measured from the video.
 const ARROW_X = { bin: 575, backpack: 575, car: 575, pet: 575 } as const;
 const ARROW_Y = { bin: 145.5, backpack: 153.5, car: 153.5, pet: 153.5 } as const;
+
+/** Vertical arrow above the back-seat ring (arrow centre, panel-local). */
+const PET_ARROW_Y = 50;
 
 export default function BottomPanel({
   section,
@@ -141,7 +147,7 @@ export default function BottomPanel({
         <div
           className="absolute text-center whitespace-nowrap uppercase underline"
           style={{
-            left: MID_X - 450,
+            left: TEXT_X - 450,
             width: 900,
             top: 12,
             fontSize: 27,
@@ -160,10 +166,14 @@ export default function BottomPanel({
 
       {playing && step.kind === "message" && step.arrow && ring && ringKey && (
         <>
-          <PanelArrow x={ARROW_X[ringKey]} y={ARROW_Y[ringKey]} />
+          {ringKey === "pet" ? (
+            <PanelArrow x={RINGS.pet.x} y={PET_ARROW_Y} down />
+          ) : (
+            <PanelArrow x={ARROW_X[ringKey]} y={ARROW_Y[ringKey]} />
+          )}
           <div
             className="absolute text-center whitespace-nowrap"
-            style={{ left: MID_X - 350, width: 700, top: COPY_Y - 20, fontSize: 25, fontWeight: 400, lineHeight: "40px", color: "#f3f6fa" }}
+            style={{ left: TEXT_X - 350, width: 700, top: COPY_Y - 20, fontSize: 25, fontWeight: 400, lineHeight: "40px", color: "#f3f6fa" }}
           >
             {step.lines.map((line, i) => (
               <div key={i}>{line.text}</div>
@@ -173,7 +183,7 @@ export default function BottomPanel({
       )}
 
       {playing && hasCopy && !(step.kind === "message" && step.arrow) && (
-        <div className="absolute flex items-center justify-center" style={{ left: MID_X - 450, width: 900, top: 0, height: copyCenterY * 2 }}>
+        <div className="absolute flex items-center justify-center" style={{ left: TEXT_X - 450, width: 900, top: 0, height: copyCenterY * 2 }}>
           <PanelCopy
             key={`${view.sectionIndex}-${view.stepIndex}`}
             lines={step.lines}

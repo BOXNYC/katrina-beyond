@@ -8,6 +8,8 @@ import Scene from "./game/Scene";
 import SceneInteraction from "./game/SceneInteraction";
 import Stage from "./game/Stage";
 import ToolsPanel from "./game/ToolsPanel";
+import { LAYERS } from "./game/sceneLayout";
+import { ART } from "./game/types";
 import { preloadAssets } from "./game/preload";
 import { IDLE_COUNTDOWN_MS, IDLE_PROMPT_MS } from "./game/gameData";
 import { useGame } from "./game/useGame";
@@ -51,6 +53,28 @@ export default function EvacuationKiosk() {
         <Loading progress={progress} />
       )}
     </Stage>
+  );
+}
+
+/** The AC unit is baked into the house art; redraw its top edge over the Tools box so the box sits behind it. */
+const AC_CLIP = { x: 1530, y: 500, w: 140, h: 45 };
+
+function AcUnitOverlay() {
+  const house = LAYERS["scene/house.png"];
+  return (
+    <div
+      className="pointer-events-none absolute overflow-hidden"
+      style={{ left: AC_CLIP.x, top: AC_CLIP.y, width: AC_CLIP.w, height: AC_CLIP.h }}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={`${ART}/scene/house.png`}
+        alt=""
+        draggable={false}
+        className="absolute max-w-none"
+        style={{ left: house.x - AC_CLIP.x, top: house.y - AC_CLIP.y, width: house.w, height: house.h }}
+      />
+    </div>
   );
 }
 
@@ -100,6 +124,7 @@ function Game({ started, onBegin, onExit }: { started: boolean; onBegin: () => v
         </Scene>
         <Header />
         <ToolsPanel tool={view.tool} />
+        <AcUnitOverlay />
         {started ? (
         <BottomPanel
           section={game.section}

@@ -43,6 +43,11 @@ const DRAG_LAYERS: Record<DragKey, readonly LayerKey[]> = {
   garbage: ["prep/garbage-shadow.png", "prep/garbage-can.png"],
 };
 
+/** Art swapped in the moment the item is pressed (the version it will have once placed). */
+const FRONT_ART: Partial<Record<DragKey, LayerKey>> = {
+  flowers: "prep/flowers-inside.png",
+};
+
 const DONE_FLAG: Record<DragKey, keyof SceneFlags> = {
   pet: "petInside",
   chair: "chairInside",
@@ -63,6 +68,7 @@ const unionRect = (rects: Rect[]): Rect => {
 
 const KEYFRAMES = `
 @keyframes sceneint-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px) rotate(-.6deg)}40%{transform:translateX(6px) rotate(.6deg)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+@keyframes sceneint-no{0%{transform:scale(.4);opacity:0}15%{transform:scale(1.12);opacity:1}25%{transform:scale(1)}80%{opacity:1}100%{transform:scale(1);opacity:0}}
 @keyframes sceneint-flash{0%{opacity:.75}100%{opacity:0}}
 @keyframes sceneint-miss{0%,100%{transform:translateX(0);opacity:1}15%{transform:translateX(-8px)}35%{transform:translateX(8px)}55%{transform:translateX(-6px)}75%{transform:translateX(4px)}90%{opacity:.9}}
 `;
@@ -157,6 +163,7 @@ function DragObject({
   const tx = drag.offset.x + (land?.x ?? 0);
   const ty = drag.offset.y + (land?.y ?? 0);
   const lifted = drag.dragging;
+  const front = lifted || land ? FRONT_ART[dragKey] : undefined;
 
   return (
     <div
@@ -179,8 +186,11 @@ function DragObject({
     >
       <style>{`@keyframes press-pop{0%{transform:scale(1)}40%{transform:scale(.9)}100%{transform:scale(1)}}`}</style>
       <div key={press} style={{ position: "absolute", inset: 0, animation: press ? "press-pop 220ms ease-out" : undefined }}>
-      {DRAG_LAYERS[dragKey].map((k) => {
-        const r = LAYERS[k] as Rect;
+      {(front ? [front] : DRAG_LAYERS[dragKey]).map((k) => {
+        const lr = LAYERS[k] as Rect;
+        // Front-view art is a different size than the resting art: keep it centred on the resting spot.
+        const sc = rectCenter(source);
+        const r = front ? { x: sc.x - lr.w / 2, y: sc.y - lr.h / 2, w: lr.w, h: lr.h } : lr;
         return (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -290,23 +300,71 @@ function LassoStep({ kind, onComplete }: { kind: "leaves" | "drain"; onComplete:
   );
 }
 
+/** The whole oak crown reacts to a touch/lasso start. */
+const TREE_HIT: Rect = { x: 0, y: 80, w: 700, h: 600 };
+const NO_ICON = 110;
+const NO_ICON_AUTO_MS = 5000;
+const NO_ICON_SHOW_MS = 1800;
+
+/** "Take no action" step: any touch on the tree, or 5 s of waiting, pops a red no-entry icon over the limb. */
 function TreeShake() {
   const s = HOTSPOTS.tree.source;
+  const c = rectCenter(s);
   const [n, setN] = useState(0);
+  const [icon, setIcon] = useState(0);
+  const hide = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const pop = useCallback(() => {
+    setIcon((v) => v + 1);
+    if (hide.current) clearTimeout(hide.current);
+    hide.current = setTimeout(() => setIcon(0), NO_ICON_SHOW_MS);
+  }, []);
+
+  useEffect(() => {
+    const t = setTimeout(pop, NO_ICON_AUTO_MS);
+    return () => {
+      clearTimeout(t);
+      if (hide.current) clearTimeout(hide.current);
+    };
+  }, [pop]);
+
   return (
-    <div
-      key={n}
-      onPointerDown={() => setN((v) => v + 1)}
-      style={{
-        position: "absolute",
-        left: s.x,
-        top: s.y,
-        width: s.w,
-        height: s.h,
-        pointerEvents: "auto",
-        touchAction: "none",
-        animation: n ? "sceneint-shake 350ms ease-in-out" : undefined,
-      }}
-    />
+    <>
+      <div
+        key={`hit-${n}`}
+        onPointerDown={() => {
+          setN((v) => v + 1);
+          pop();
+        }}
+        style={{
+          position: "absolute",
+          left: TREE_HIT.x,
+          top: TREE_HIT.y,
+          width: TREE_HIT.w,
+          height: TREE_HIT.h,
+          pointerEvents: "auto",
+          touchAction: "none",
+        }}
+      />
+      {icon > 0 && (
+        <svg
+          key={`no-${icon}`}
+          width={NO_ICON}
+          height={NO_ICON}
+          viewBox="0 0 100 100"
+          style={{
+            position: "absolute",
+            left: c.x - NO_ICON / 2,
+            top: c.y - NO_ICON / 2,
+            pointerEvents: "none",
+            filter: "drop-shadow(0 4px 8px rgba(0,0,0,.5))",
+            animation: `sceneint-no ${NO_ICON_SHOW_MS}ms ease-out forwards`,
+          }}
+        >
+          <circle cx="50" cy="50" r="42" fill="rgba(255,255,255,.18)" stroke="#e8262b" strokeWidth="12" />
+          <line x1="20" y1="80" x2="80" y2="20" stroke="#e8262b" strokeWidth="12" strokeLinecap="round" />
+        </svg>
+      )}
+    </>
   );
 }

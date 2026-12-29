@@ -24,15 +24,15 @@ export default function BeginPanel({ onBegin }: { onBegin: () => void }) {
         autoFocus
         className="cursor-pointer select-none rounded-full transition-[transform,background-color,box-shadow] duration-150 hover:bg-sky-300/15 hover:shadow-[0_0_28px_rgba(125,200,255,.35)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-200/70 active:scale-95 active:bg-sky-300/30"
         style={{
-          minWidth: 420,
-          height: 120,
-          padding: "0 80px",
+          minWidth: 300,
+          height: 84,
+          padding: "0 56px",
           color: "#f3f6fa",
-          fontSize: 52,
+          fontSize: 36,
           fontWeight: 600,
           letterSpacing: "0.16em",
           background: "rgba(125,200,255,.06)",
-          border: "3px solid rgba(160,210,255,.85)",
+          border: "2.5px solid rgba(160,210,255,.85)",
           touchAction: "manipulation",
         }}
       >
