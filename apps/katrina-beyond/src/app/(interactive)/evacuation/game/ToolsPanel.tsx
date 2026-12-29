@@ -1,9 +1,9 @@
 import { ART, TOOLS_BOX, TOOL_HINTS, type ToolId } from "./types";
 
 const TOOLS: { id: ToolId; label: string[]; icon: string }[] = [
-  { id: "tap", label: ["Tap", "Tool"], icon: "icon-tap.png" },
+  { id: "tap", label: ["Tap"], icon: "icon-tap.png" },
   { id: "drag", label: ["Drag &", "Drop"], icon: "icon-drag.png" },
-  { id: "lasso", label: ["Lasso", "Tool"], icon: "icon-lasso.png" },
+  { id: "lasso", label: ["Draw", "Lasso"], icon: "icon-lasso.png" },
 ];
 
 export default function ToolsPanel({ tool }: { tool: ToolId }) {
